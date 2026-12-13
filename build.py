@@ -38,10 +38,13 @@ BOOK = [  # (part, file stem, short title for the sidebar)
     ("The talk", "numbers", "2. Every number explained"),
     ("The talk", "cheatsheet", "3. Numbers cheat-sheet"),
     ("The system", "system", "4. System deep dive"),
-    ("The system", "prior-art", "5. Prior art in detail"),
-    ("Defending it", "qa", "6. Professors' Q&A bank"),
-    ("Defending it", "limits", "7. Limitations and future work"),
-    ("Defending it", "glossary", "8. Glossary"),
+    ("The system", "hardware", "5. From simulation to hardware"),
+    ("Background", "background", "6. Background a judge assumes"),
+    ("Background", "prior-art", "7. Literature review in depth"),
+    ("Background", "regulation", "8. Regulation and safety in India"),
+    ("Defending it", "qa", "9. Professors' Q&A bank"),
+    ("Defending it", "limits", "10. Limitations and future work"),
+    ("Defending it", "glossary", "11. Glossary"),
 ]
 ARCHIVE = [("course.html", "Original 7-day course, flashcards, animated diagrams")]
 

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8. Regulation and safety in India · C-DAWN finale study book</title>
+<link rel="stylesheet" href="assets/book.css">
+<script>try{var t=localStorage.getItem('book-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body data-page="regulation">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <button class="menu" type="button" aria-controls="side" aria-expanded="false">Contents</button>
+  <a class="brand" href="index.html">C-DAWN · Finale study book</a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the book  ( / )" autocomplete="off" aria-label="Search the book">
+    <div id="results" class="results" hidden></div>
+  </div>
+  <button class="theme" type="button" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="wrap">
+<nav class="side" id="side" aria-label="Book contents">
+<p class="part">Start here</p><ul>
+<li><a href="index.html">How to use this book</a>
+</li>
+</ul>
+<p class="part">The talk</p><ul>
+<li><a href="pitch.html">1. The pitch, slide by slide</a>
+</li>
+<li><a href="numbers.html">2. Every number explained</a>
+</li>
+<li><a href="cheatsheet.html">3. Numbers cheat-sheet</a>
+</li>
+</ul>
+<p class="part">The system</p><ul>
+<li><a href="system.html">4. System deep dive</a>
+</li>
+<li><a href="hardware.html">5. From simulation to hardware</a>
+</li>
+</ul>
+<p class="part">Background</p><ul>
+<li><a href="background.html">6. Background a judge assumes</a>
+</li>
+<li><a href="prior-art.html">7. Literature review in depth</a>
+</li>
+<li><a href="regulation.html" class="on" aria-current="page">8. Regulation and safety in India</a>
+<ul class="sub"><li><a href="#rules">The Drone Rules, 2021</a></li><li><a href="#pilots">Remote pilots</a></li><li><a href="#digitalsky">Digital Sky</a></li><li><a href="#zones">The airspace map: green, yellow, red</a></li><li><a href="#bvlos">BVLOS</a></li><li><a href="#safety-case">Safety case: what a regulator would ask</a></li><li><a href="#sources">Sources</a></li></ul>
+</li>
+</ul>
+<p class="part">Defending it</p><ul>
+<li><a href="qa.html">9. Professors&#x27; Q&amp;A bank</a>
+</li>
+<li><a href="limits.html">10. Limitations and future work</a>
+</li>
+<li><a href="glossary.html">11. Glossary</a>
+</li>
+</ul>
+<p class="part">Archive</p><ul><li><a href="course.html">Original 7-day course, flashcards, animated diagrams</a></li></ul>
+</nav>
+<main id="main">
+<p class="crumb">Background</p>
+<h1>8. Regulation and safety in India</h1>
+<p class="lead">What a judge may expect you to know about flying drones legally in India, especially beyond visual line of sight (BVLOS). Every rule here is taken from an official source (the Ministry of Civil Aviation, PIB or DGCA's Digital Sky) or, where marked, from a secondary summary of one. Rules change: in the talk, state only what is on this page, and say "we would check the current rules on Digital Sky" for anything else. <b>Do not quote rule numbers from memory.</b></p>
+<div class="box warn"><p class="lbl">The one sentence for the talk</p><p>"In India, beyond-visual-line-of-sight flight needs specific permission; every step of our test ladder stays within visual line of sight until that is granted."</p></div>
+<h2 id="rules"><a class="anchor" href="#rules" aria-hidden="true">#</a>The Drone Rules, 2021</h2>
+<p>The <strong>Drone Rules, 2021</strong> were notified by the Ministry of Civil Aviation (MoCA) on <strong>25 August 2021</strong>, replacing the more restrictive UAS Rules of March 2021 (<a href="https://pib.gov.in/PressReleasePage.aspx?PRID=1749154">PIB, 26 Aug 2021</a>). Points stated in the PIB release:</p>
+<ul><li><strong>Fewer approvals:</strong> the number of forms cut from 25 to 5, and types of fee from 72 to 4.</li><li><strong>Digital Sky</strong> as a single-window online platform for drone management, developed and hosted by DGCA.</li><li><strong>Airspace map</strong> with green, yellow and red zones (below).</li><li><strong>Coverage</strong> of drones raised from 300 kg to 500 kg (to include drone taxis).</li><li><strong>Maximum penalty</strong> under the rules reduced to ₹1 lakh (penalties under other laws are separate).</li></ul>
+<p><strong>Weight categories</strong> (maximum all-up weight including payload), as in the rules and their draft:</p>
+<div class="tbl"><table><thead><tr><th>Category</th><th>Weight</th></tr></thead><tbody><tr><td>Nano</td><td>up to 250 g</td></tr><tr><td>Micro</td><td>more than 250 g, up to 2 kg</td></tr><tr><td>Small</td><td>more than 2 kg, up to 25 kg</td></tr><tr><td>Medium</td><td>more than 25 kg, up to 150 kg</td></tr><tr><td>Large</td><td>more than 150 kg</td></tr></tbody></table></div>
+<p>Source: the draft Drone Rules 2021 on Digital Sky (<a href="https://digitalsky.dgca.gov.in/assets/files/Draft-DronesRules-2021_Gazette%20version_14-Jul-2021.pdf">DGCA Digital Sky, draft, 14 Jul 2021</a>) and summaries of the final rules. A quadcopter of the Iris's size (an ArduPilot Iris weighs well over 250 g) would fall above the nano category; check the exact all-up weight of any real build.</p>
+<h2 id="pilots"><a class="anchor" href="#pilots" aria-hidden="true">#</a>Remote pilots</h2>
+<ul><li>Under the 2021 rules, a <strong>remote pilot certificate</strong> is obtained from a DGCA-authorised drone school; the government's 2022 backgrounder says no remote pilot licence is required for nano drones, or for micro drones used non-commercially (<a href="https://static.pib.gov.in/WriteReadData/specificdocs/documents/2022/jan/doc202212810701.pdf">PIB backgrounder, Jan 2022</a>).</li><li>The <strong>Drone (Amendment) Rules, 2022</strong> (11 February 2022) changed this further: the remote pilot certificate is now issued by an <strong>authorised remote pilot training organisation</strong> (rule 34), and the separate remote pilot licence from DGCA was dropped (<a href="https://www.civilaviation.gov.in/sites/default/files/2023-10/Drone%20%28Amendment%29%20Rules%2C%202022%20dated%2011%20Feb%202022_0.pdf">MoCA gazette text</a>).</li></ul>
+<h2 id="digitalsky"><a class="anchor" href="#digitalsky" aria-hidden="true">#</a>Digital Sky</h2>
+<p>DGCA's <strong>Digital Sky</strong> platform (<a href="https://digitalsky.dgca.gov.in">digitalsky.dgca.gov.in</a>) is where drone registration, certificates, permissions and the airspace map live. The PIB release describes it as a business-friendly single-window online system.</p>
+<h2 id="zones"><a class="anchor" href="#zones" aria-hidden="true">#</a>The airspace map: green, yellow, red</h2>
+<p>MoCA released the airspace map for drone operations on <strong>24 September 2021</strong>, on Digital Sky; no login is needed to view it, and operators must check the latest map before every flight because zone boundaries can change (<a href="https://pib.gov.in/PressReleasePage.aspx?PRID=1757850">PIB, 24 Sep 2021</a>).</p>
+<div class="tbl"><table><thead><tr><th>Zone</th><th>Meaning</th><th>Permission</th></tr></thead><tbody><tr><td><strong>Green</strong></td><td>Airspace up to 400 ft (120 m) above ground not designated red or yellow; and up to 200 ft (60 m) over the area 8 to 12 km from an operational airport's perimeter</td><td>No permission needed</td></tr><tr><td><strong>Yellow</strong></td><td>Controlled airspace; the yellow zone was reduced from 45 km to 12 km from an airport's perimeter</td><td>Clearance from the air traffic control authority (for example the Airports Authority of India or the Indian Air Force)</td></tr><tr><td><strong>Red</strong></td><td>No-drone zone</td><td>Only with permission from the Central Government</td></tr></tbody></table></div>
+<p>Sources: PIB releases on the rules and the map (linked above). The 200 ft band between 8 and 12 km is described in the final rules' summaries; the draft treated airspace above 200 ft there as yellow.</p>
+<div class="box note"><p class="lbl">How C-DAWN's heights compare</p><p>Our search layer is 20 m and the return layer 45 m above ground: both well below the 120 m green-zone ceiling. A real test site would have to be in a green zone, or have the yellow-zone clearance.</p></div>
+<h2 id="bvlos"><a class="anchor" href="#bvlos" aria-hidden="true">#</a>BVLOS</h2>
+<ul><li><strong>Status.</strong> The liberalised 2021 rules did not open routine BVLOS operation. A parliamentary answer of 9 December 2024 said DGCA had set up a working group to prepare a regulatory framework (<a href="https://rsdebate.nic.in/bitstream/123456789/751802/1/PQ_266_09122024_U1468_p190_p192.pdf">Rajya Sabha answer</a>).</li><li><strong>Trials.</strong> On 5 May 2021 MoCA granted 20 consortia, selected from 34 expressions of interest, a conditional exemption for <strong>experimental BVLOS flights</strong>, valid for a year or until further orders; conditions included SOPs for BVLOS operations and for coordinating with ATC and the Indian Air Force, micro or small rotary-wing drones, and no commercial use (<a href="https://pib.gov.in/PressReleasePage.aspx?PRID=1716085">PIB, 5 May 2021</a>).</li><li><strong>What that means for us.</strong> A swarm search like C-DAWN is BVLOS by design (the far corner is 1.2 km away). It could be tested only within visual line of sight, or under a specific BVLOS permission or exemption. That is stage 6 of our ladder.</li></ul>
+<details class="qa" id="qr-legal"><summary>"Is your system legal to fly in India?"</summary><div class="ans"><p>"Within visual line of sight, in a green zone, with registered drones and certified pilots, the test ladder up to stage 5 can be flown under the Drone Rules. The full mission is BVLOS, which needs specific permission; DGCA has granted experimental BVLOS exemptions before, and a regulatory framework is being prepared. We would apply through Digital Sky before any BVLOS flight."</p></div></details>
+<h2 id="safety-case"><a class="anchor" href="#safety-case" aria-hidden="true">#</a>Safety case: what a regulator would ask</h2>
+<p>Not rules, but what any authority (and a professor) would want to see before a swarm flies; map each to what C-DAWN already has.</p>
+<div class="tbl"><table><thead><tr><th>Question</th><th>C-DAWN's answer</th></tr></thead><tbody><tr><td>How are drones kept apart?</td><td>Planned slots and layers with R_SAFE + 5 m; a filter on every setpoint; 0 breaches in six uavsim flights; closest 24.75 m</td></tr><tr><td>How do they stay inside the area?</td><td>Geofence margins 2 m planned, 1 m enforced; 0 drones outside in six uavsim flights</td></tr><tr><td>What if the link to the ground fails?</td><td>The rotation continues on its clock; finds wait on board (90 s GCS outage, uavsim)</td></tr><tr><td>What if a drone fails?</td><td>Its turns pass to a spare; a bridge refills the gap; the line routed again in 82.2 s after losing the gate relay (uavsim)</td></tr><tr><td>What if a battery runs low?</td><td>Every sortie fits T_MAX by construction; longest 1161.5 s of 1200 (uavsim)</td></tr><tr><td>Can an operator take over?</td><td>Not demonstrated in our flights; on hardware, a safety pilot per drone at stages 3–4</td></tr></tbody></table></div>
+<h2 id="sources"><a class="anchor" href="#sources" aria-hidden="true">#</a>Sources</h2>
+<ul><li>PIB, "Ministry of Civil Aviation notifies liberalised Drone Rules, 2021", 26 Aug 2021: <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=1749154">pib.gov.in PRID 1749154</a></li><li>PIB, airspace map release, 24 Sep 2021: <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=1757850">pib.gov.in PRID 1757850</a></li><li>PIB, BVLOS experimental exemptions to 20 consortia, 5 May 2021: <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=1716085">pib.gov.in PRID 1716085</a></li><li>PIB backgrounder on drones, Jan 2022: <a href="https://static.pib.gov.in/WriteReadData/specificdocs/documents/2022/jan/doc202212810701.pdf">static.pib.gov.in</a></li><li>Draft Drone Rules 2021 (gazette version), DGCA Digital Sky: <a href="https://digitalsky.dgca.gov.in/assets/files/Draft-DronesRules-2021_Gazette%20version_14-Jul-2021.pdf">digitalsky.dgca.gov.in</a></li><li>Drone (Amendment) Rules, 2022, MoCA: <a href="https://www.civilaviation.gov.in/sites/default/files/2023-10/Drone%20%28Amendment%29%20Rules%2C%202022%20dated%2011%20Feb%202022_0.pdf">civilaviation.gov.in</a></li><li>Rajya Sabha, answer of 9 Dec 2024 on BVLOS framework: <a href="https://rsdebate.nic.in/bitstream/123456789/751802/1/PQ_266_09122024_U1468_p190_p192.pdf">rsdebate.nic.in</a></li></ul>
+<nav class="pn" aria-label="Previous and next chapter"><a class="prev" rel="prev" href="prior-art.html"><span>Previous</span>7. Literature review in depth</a><a class="next" rel="next" href="qa.html"><span>Next</span>9. Professors&#x27; Q&amp;A bank</a></nav>
+<p class="keys">Keys: <kbd>/</kbd> search · <kbd>[</kbd> previous chapter · <kbd>]</kbd> next chapter · <kbd>t</kbd> top</p>
+</main>
+<aside class="toc" aria-label="On this page"><p class="otitle">On this page</p><ul><li class="l2"><a href="#rules">The Drone Rules, 2021</a></li><li class="l2"><a href="#pilots">Remote pilots</a></li><li class="l2"><a href="#digitalsky">Digital Sky</a></li><li class="l2"><a href="#zones">The airspace map: green, yellow, red</a></li><li class="l2"><a href="#bvlos">BVLOS</a></li><li class="l2"><a href="#safety-case">Safety case: what a regulator would ask</a></li><li class="l2"><a href="#sources">Sources</a></li></ul></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/book.js"></script>
+</body>
+</html>

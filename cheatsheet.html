@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Numbers cheat-sheet · C-DAWN finale study book</title>
+<link rel="stylesheet" href="assets/book.css">
+<script>try{var t=localStorage.getItem('book-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body data-page="cheatsheet">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <button class="menu" type="button" aria-controls="side" aria-expanded="false">Contents</button>
+  <a class="brand" href="index.html">C-DAWN · Finale study book</a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the book  ( / )" autocomplete="off" aria-label="Search the book">
+    <div id="results" class="results" hidden></div>
+  </div>
+  <button class="theme" type="button" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="wrap">
+<nav class="side" id="side" aria-label="Book contents">
+<p class="part">Start here</p><ul>
+<li><a href="index.html">How to use this book</a>
+</li>
+</ul>
+<p class="part">The talk</p><ul>
+<li><a href="pitch.html">1. The pitch, slide by slide</a>
+</li>
+<li><a href="numbers.html">2. Every number explained</a>
+</li>
+<li><a href="cheatsheet.html" class="on" aria-current="page">3. Numbers cheat-sheet</a>
+<ul class="sub"><li><a href="#world">The world and the limits</a></li><li><a href="#design">The design</a></li><li><a href="#flights">The six flights</a></li><li><a href="#a">Flight (a) in detail</a></li><li><a href="#cde">The disturbed flight (c)–(e)</a></li><li><a href="#twin">Twin</a></li><li><a href="#past">Before the hand-in (uavsim, older code)</a></li><li><a href="#archives">Archives</a></li></ul>
+</li>
+</ul>
+<p class="part">The system</p><ul>
+<li><a href="system.html">4. System deep dive</a>
+</li>
+<li><a href="hardware.html">5. From simulation to hardware</a>
+</li>
+</ul>
+<p class="part">Background</p><ul>
+<li><a href="background.html">6. Background a judge assumes</a>
+</li>
+<li><a href="prior-art.html">7. Literature review in depth</a>
+</li>
+<li><a href="regulation.html">8. Regulation and safety in India</a>
+</li>
+</ul>
+<p class="part">Defending it</p><ul>
+<li><a href="qa.html">9. Professors&#x27; Q&amp;A bank</a>
+</li>
+<li><a href="limits.html">10. Limitations and future work</a>
+</li>
+<li><a href="glossary.html">11. Glossary</a>
+</li>
+</ul>
+<p class="part">Archive</p><ul><li><a href="course.html">Original 7-day course, flashcards, animated diagrams</a></li></ul>
+</nav>
+<main id="main">
+<p class="crumb">The talk</p>
+<h1>3. Numbers cheat-sheet</h1>
+<p class="lead">One page. Every figure the talk uses, with its flight. All <b>uavsim</b> on code <code>c68721a</code> unless marked <b>twin</b>. Print this page (it prints cleanly) and read it the morning of the finale. Definitions and sources: <a href="numbers.html">Every number explained</a>.</p>
+<h2 id="world"><a class="anchor" href="#world" aria-hidden="true">#</a>The world and the limits</h2>
+<div class="tbl"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>Forest</td><td>1 km × 1 km, x, y ∈ [−500, 500] m; GCS at x = −615 m</td></tr><tr><td>Sites</td><td>10, appearing at random over 30 min; report + image within 10 s</td></tr><tr><td>Fleet</td><td>24 Iris quadcopters, one RGB gimbal camera each</td></tr><tr><td>R_COMM / R_SAFE / T_MAX</td><td>100 m / 20 m / 20 min</td></tr><tr><td>Far corner</td><td>about 1.22 km from the GCS, about 12 hops</td></tr><tr><td>Weights</td><td>completion 25, communication 25, relay &amp; roles 20, fault recovery 15, safety 10, innovation 5 %</td></tr></tbody></table></div>
+<h2 id="design"><a class="anchor" href="#design" aria-hidden="true">#</a>The design</h2>
+<div class="tbl"><table><thead><tr><th></th><th>Judged</th><th>T_MAX 15</th><th>R_COMM 50</th></tr></thead><tbody><tr><td>Slots</td><td>11</td><td>9</td><td>14</td></tr><tr><td>Spacing</td><td>95.0 m (0.95 R_COMM)</td><td>90.0 m</td><td>47.5 m</td></tr><tr><td>Hand-over period</td><td>90.85 s</td><td>80.0 s</td><td>74.0 s</td></tr><tr><td>Drones in rotation</td><td>14 of 24</td><td>13</td><td>18</td></tr><tr><td>Forest under the line</td><td>69 %</td><td>51 %</td><td>50 %</td></tr><tr><td>Hand-overs flown</td><td>32</td><td>33</td><td>37</td></tr></tbody></table></div>
+<p>Search layer 20 m; return layer 45 m; landing budget 36.5 s; take-off 26.25 s; swap 90 s; planning separation R_SAFE + 5 = 25 m; filter look-ahead 6 s; geofence margins 2 m planned, 1 m enforced.</p>
+<p>Radio model: link only within R_COMM (cap 100 m); exponent 2.2; 10 dB at the edge; BPSK; 2 Mbit/s; 4 retries per hop; report 40 B; image 16 kB in 16 × 1 kB; time-to-live 300 s; re-send every 10 s until acknowledged.</p>
+<h2 id="flights"><a class="anchor" href="#flights" aria-hidden="true">#</a>The six flights</h2>
+<div class="tbl"><table><thead><tr><th>Flight</th><th>Sites</th><th>≤10 s</th><th>Mission</th><th>Loss</th><th>Reports</th><th>Line downtime</th><th>Min sep</th><th>Fence</th></tr></thead><tbody><tr><td>(a) <code>fin_a_b100</code></td><td>9/10</td><td>9/9</td><td>46.5 min</td><td>3.2 %</td><td>30/30</td><td>0 s</td><td>24.99 m</td><td>0</td></tr><tr><td>(a) 2nd layout <code>fin_a_s1702</code></td><td>9/10 (+1 false)</td><td>6/9</td><td>46.5 min</td><td>3.6 %</td><td>44/44</td><td>0 s</td><td>24.75 m</td><td>0</td></tr><tr><td>(b) T_MAX 15 <code>fin_b_tm15_s1734</code></td><td>10/10</td><td>9/10</td><td>49.6 min</td><td>5.8 %</td><td>23/24</td><td>0 s</td><td>25.05 m</td><td>0</td></tr><tr><td>(b) R_COMM 50 <code>fin_b_r50_s1734</code></td><td>8/10</td><td>6/8</td><td>53.3 min</td><td>4.5 %</td><td>25/27</td><td>0 s</td><td>24.91 m</td><td>0</td></tr><tr><td>(c)–(e) <code>fin_cdef_s1734</code></td><td>9/10</td><td>9/9</td><td>47.5 min</td><td>2.0 %</td><td>29/29</td><td>back in 82.2 / 266.6 s</td><td>24.84 m</td><td>0</td></tr><tr><td>(c)–(e) 2nd layout <code>fin_cdef_s1702</code></td><td>10/10</td><td>8/10</td><td>47.5 min</td><td>1.8 %</td><td>39/40</td><td>back in 82.1 / 331.0 s</td><td>24.97 m</td><td>0</td></tr></tbody></table></div>
+<p>Totals: <strong>55 of 60</strong> sites, <strong>47 of 55</strong> within 10 s, <strong>0</strong> safety limits crossed, 8 late finds (86–579 s).</p>
+<h2 id="a"><a class="anchor" href="#a" aria-hidden="true">#</a>Flight (a) in detail</h2>
+<p>Median find → GCS <strong>0.43 s</strong> (p95 0.63 s) · mean appear → find <strong>306.7 s</strong> · geolocation error <strong>0.36 m</strong> · longest sortie <strong>1161.5 s</strong> of 1200 · 0 false reports · packets 79,256 of 81,850 · line checks 23,491, all routed · all-airborne connectivity 80.9 % · marker 2 appeared at 1771.8 s, just behind the sweep.</p>
+<h2 id="cde"><a class="anchor" href="#cde" aria-hidden="true">#</a>The disturbed flight (c)–(e)</h2>
+<div class="tbl"><table><thead><tr><th>When (sim clock)</th><th>What</th><th>Number</th></tr></thead><tbody><tr><td>10:30–12:00</td><td>GCS radio off</td><td>90 s; hand-over still at 11:45</td></tr><tr><td>15:30</td><td>Line drone gimbal_11 off</td><td>declared 0.5 s; no spare free 80 s; routed 266.6 s; slots held 272.6 s</td></tr><tr><td>18:00–20:30</td><td>20 % loss on every link</td><td>150 s; reports 29/29; images 464/464</td></tr><tr><td>22:10</td><td>Emergency at (−300, −300)</td><td>line due in 350.5 s; dispatch 203.5 s; within 20 m 298.1 s (27:08)</td></tr><tr><td>25:30</td><td>Gate relay gimbal_9 off</td><td>declared 0.2 s; bridge ordered 11.9 s; launched 26:05; routed 82.2 s (26:52)</td></tr></tbody></table></div>
+<p>32 hand-overs = 31 on the clock + 1 re-assigned · line checks with a route 89.7 % (outage included) · median find → GCS 0.59 s.</p>
+<h2 id="twin"><a class="anchor" href="#twin" aria-hidden="true">#</a>Twin</h2>
+<p>75 flights, 15 cases × 5 seeds, <strong>0</strong> hard-constraint events (closest 20.01 m at R_SAFE 15) · Stage 2: 80 flights, 10/10 sites in all, upper bound 3.7 % per flight · separate roles → C-DAWN: within 10 s 0.2 → 7.4, breaches 4.2 → 0, sites 7.2 → 10.0, connectivity 41.6 → 78.4 % · 7 of 11 twin–uavsim quantities agree.</p>
+<h2 id="past"><a class="anchor" href="#past" aria-hidden="true">#</a>Before the hand-in (uavsim, older code)</h2>
+<p>Flight B 1.04 m (runner fault, code <code>5439ba7</code>; re-flown as B2, 23.14 m) · Q4 12.79 m (R_SAFE 15, code <code>1547526</code>; fixed, twin 20.02 m, not re-flown in uavsim). Both are in the Stage 2 report.</p>
+<h2 id="archives"><a class="anchor" href="#archives" aria-hidden="true">#</a>Archives</h2>
+<div class="tbl"><table><thead><tr><th>Flight</th><th>Archive</th><th>SHA-256 starts</th></tr></thead><tbody><tr><td>(a)</td><td><code>hackatoons_20261209T220106Z.tar.gz</code></td><td><code>3771a646</code></td></tr><tr><td>(c)–(e)</td><td><code>hackatoons_20261211T143056Z.tar.gz</code></td><td><code>d80352c1</code></td></tr><tr><td>T_MAX 15</td><td><code>hackatoons_20261212T032256Z.tar.gz</code></td><td><code>271517e6</code></td></tr><tr><td>R_COMM 50</td><td><code>hackatoons_20261212T165457Z.tar.gz</code></td><td><code>ac233d63</code></td></tr><tr><td>(c)–(e) 2nd</td><td><code>hackatoons_20261211T000804Z.tar.gz</code></td><td><code>9b65da63</code></td></tr><tr><td>(a) 2nd</td><td><code>hackatoons_20261210T125104Z.tar.gz</code></td><td><code>1281f827</code></td></tr></tbody></table></div>
+<p>Seeds: 1734979148 (hand-in layout), 1702828741 (second layout). Re-run cost: twin minutes; uavsim 300 s flight about 65 min; full 1 km uavsim flight about 10 h.</p>
+<nav class="pn" aria-label="Previous and next chapter"><a class="prev" rel="prev" href="numbers.html"><span>Previous</span>2. Every number explained</a><a class="next" rel="next" href="system.html"><span>Next</span>4. System deep dive</a></nav>
+<p class="keys">Keys: <kbd>/</kbd> search · <kbd>[</kbd> previous chapter · <kbd>]</kbd> next chapter · <kbd>t</kbd> top</p>
+</main>
+<aside class="toc" aria-label="On this page"><p class="otitle">On this page</p><ul><li class="l2"><a href="#world">The world and the limits</a></li><li class="l2"><a href="#design">The design</a></li><li class="l2"><a href="#flights">The six flights</a></li><li class="l2"><a href="#a">Flight (a) in detail</a></li><li class="l2"><a href="#cde">The disturbed flight (c)–(e)</a></li><li class="l2"><a href="#twin">Twin</a></li><li class="l2"><a href="#past">Before the hand-in (uavsim, older code)</a></li><li class="l2"><a href="#archives">Archives</a></li></ul></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/book.js"></script>
+</body>
+</html>

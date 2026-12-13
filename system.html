@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. System deep dive · C-DAWN finale study book</title>
+<link rel="stylesheet" href="assets/book.css">
+<script>try{var t=localStorage.getItem('book-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body data-page="system">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <button class="menu" type="button" aria-controls="side" aria-expanded="false">Contents</button>
+  <a class="brand" href="index.html">C-DAWN · Finale study book</a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the book  ( / )" autocomplete="off" aria-label="Search the book">
+    <div id="results" class="results" hidden></div>
+  </div>
+  <button class="theme" type="button" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="wrap">
+<nav class="side" id="side" aria-label="Book contents">
+<p class="part">Start here</p><ul>
+<li><a href="index.html">How to use this book</a>
+</li>
+</ul>
+<p class="part">The talk</p><ul>
+<li><a href="pitch.html">1. The pitch, slide by slide</a>
+</li>
+<li><a href="numbers.html">2. Every number explained</a>
+</li>
+<li><a href="cheatsheet.html">3. Numbers cheat-sheet</a>
+</li>
+</ul>
+<p class="part">The system</p><ul>
+<li><a href="system.html" class="on" aria-current="page">4. System deep dive</a>
+<ul class="sub"><li><a href="#architecture">Architecture and the truth boundary</a></li><li><a href="#designer">The line designer</a></li><li><a href="#rotation">Clock-slot rotation</a></li><li><a href="#period">The hand-over period</a></li><li><a href="#radio">The radio model</a></li><li><a href="#etx">ETX routing</a></li><li><a href="#store-forward">Store-and-forward</a></li><li><a href="#loss">Loss detection</a></li><li><a href="#bridges">Bridges and spares</a></li><li><a href="#safety">The safety filter</a></li><li><a href="#layers">Altitude layers</a></li><li><a href="#geofence">Geofence</a></li><li><a href="#emergency">Emergency dispatch</a></li><li><a href="#params-live">Live parameter changes</a></li><li><a href="#hardware">Sim-to-hardware</a></li><li><a href="#twin">Twin and uavsim</a></li></ul>
+</li>
+<li><a href="hardware.html">5. From simulation to hardware</a>
+</li>
+</ul>
+<p class="part">Background</p><ul>
+<li><a href="background.html">6. Background a judge assumes</a>
+</li>
+<li><a href="prior-art.html">7. Literature review in depth</a>
+</li>
+<li><a href="regulation.html">8. Regulation and safety in India</a>
+</li>
+</ul>
+<p class="part">Defending it</p><ul>
+<li><a href="qa.html">9. Professors&#x27; Q&amp;A bank</a>
+</li>
+<li><a href="limits.html">10. Limitations and future work</a>
+</li>
+<li><a href="glossary.html">11. Glossary</a>
+</li>
+</ul>
+<p class="part">Archive</p><ul><li><a href="course.html">Original 7-day course, flashcards, animated diagrams</a></li></ul>
+</nav>
+<main id="main">
+<p class="crumb">The system</p>
+<h1>4. System deep dive</h1>
+<p class="lead">How C-DAWN works, part by part, read from the submitted code (<code>c68721a</code>; the <code>cdawn/</code> tree is identical at the repository's head). Each section gives the idea in plain words, then the mechanism, then the file to open if a judge asks to see it. Section numbers match nothing on the slides: use the sidebar or the list on the right.</p>
+<h2 id="architecture"><a class="anchor" href="#architecture" aria-hidden="true">#</a>Architecture and the truth boundary</h2>
+<figure class="fig"><img src="img/slides/s05.jpg" alt="Architecture slide" loading="lazy"><figcaption>Slide 5: what runs where.</figcaption></figure>
+<p>Three kinds of process:</p>
+<ol><li><strong>The GCS</strong> (<code>cdawn/autonomy/gcs.py</code> and the planners it calls). At start it reads the organisers' manifest and <code>params.yaml</code>, designs the line, checks it, and sends every drone its roster. In flight it listens, judges losses, assigns bridges and emergencies, and writes the mission log. It re-reads <code>params.yaml</code> while flying.</li><li><strong>The radio network</strong> (<code>cdawn/comms/</code>). Every packet between any two of our processes goes through it. There is no other channel, so communication results measure this model and nothing else.</li><li><strong>24 UAV agents</strong> (<code>cdawn/autonomy/agent.py</code>), identical code. Each computes its own clock slot, detects ArUco markers in its own camera frames, reports, and passes every setpoint through the safety filter.</li></ol>
+<p>Underneath, a <strong>backend</strong> connects an agent to an aircraft: <code>cdawn/backends/uavsim/</code> talks MAVLink to ArduPilot SITL in GUIDED mode and reads camera frames from ROS 2; the twin backend flies the same agents on kinematic models.</p>
+<p><strong>The truth boundary.</strong> An agent knows only its own camera, its own telemetry, what the radio delivers and the manifest. A test audit fails if anything under <code>cdawn/autonomy</code>, <code>cdawn/comms</code> or <code>cdawn/backends</code> imports twin ground truth or reads the organisers' ground-truth files, world, scene or pose topics. A second audit fails if a world value (forest size, GCS position, pad positions, parameter values) is typed into the code instead of read at run time. 817 tests passed at hand-in.</p>
+<details class="qa" id="qs-central"><summary>Is this centralised or decentralised?</summary><div class="ans"><p>Planned centrally, flown independently. The GCS designs the line and the roster before take-off; in flight each drone computes where it must be from GPS time and its roster entry, so the rotation needs no message. The GCS is needed only to change the plan: losses, bridges, emergencies, parameter changes.</p></div></details>
+<h2 id="designer"><a class="anchor" href="#designer" aria-hidden="true">#</a>The line designer</h2>
+<figure class="fig"><img src="img/fig/line_plan.png" alt="Line plan for flight (a)" loading="lazy"><figcaption>The line plan for flight (a), drawn to scale from the designer's output.</figcaption></figure>
+<p><strong>Idea.</strong> Put the drones on one straight line from a gate beside the GCS, spaced just under radio range, and turn the line about the gate like a clock hand. Every drone on the line is then both a searcher and a relay.</p>
+<p><strong>Mechanism</strong> (<code>cdawn/autonomy/formation.py</code>, <code>pivot.py</code>):</p>
+<ul><li><strong>Pivot and slots.</strong> Slot 1 (the gate) sits beside the GCS. Slot i lies at (i − 1) × spacing along the line's current heading. The line sweeps the forest by turning about the gate.</li><li><strong>Shortening near the edge.</strong> When the tip would leave the forest, every slot is scaled about the pivot by the same factor (a homothety), so neighbours stay at the same fraction of their spacing and no pair closes in.</li><li><strong>Spacing.</strong> It starts at <code>relay_spacing_fraction</code> 0.80 × R_COMM. If no line passes every check there, it tries the fallbacks 0.85, 0.90 and 0.95 and keeps the one that flies with the widest covered share. At the judged settings that was 0.95 (95 m); at T_MAX 15 it was 0.90 (90 m); at R_COMM 50 it was 0.95 (47.5 m).</li><li><strong>Checks before take-off.</strong> Separation between all slots at rest and during every slide; every hop within R_COMM; pads and the apron; the geofence with margins; slot speeds; battery on every sortie. If no line passes at the live R_COMM, the designer tries R_COMM + 5 m steps up to the 100 m ceiling (the nearest feasible range), or refuses to start and says why.</li><li><strong>Outputs</strong>, for flight (a) in <code>schedule.txt</code>: <code>n_slots</code> 11, spacing 95 m, <code>period</code> 90.85 s, <code>fill_period</code> 22.03 s, <code>takeoff_s</code> 26.25, <code>fleet_needed</code> 14, <code>covered_fraction</code> 0.6869, <code>search_agl</code> 20, <code>return_agl</code> 45.</li></ul>
+<div class="box take"><p class="lbl">The one point to land</p><p>Nothing about the line is hand-tuned: change the .yaml and the designer re-sizes it. That is how flight (b) ran unmodified code.</p></div>
+<h2 id="rotation"><a class="anchor" href="#rotation" aria-hidden="true">#</a>Clock-slot rotation</h2>
+<figure class="fig"><img src="img/fig/rotation_schematic.png" alt="Rotation schematic" loading="lazy"><figcaption>One conveyor step: a fresh drone enters the gate, every drone moves out a slot, the tip drone climbs and goes home.</figcaption></figure>
+<p><strong>Idea.</strong> The mission (about 47 min) is longer than a battery (20 min), so the line is a conveyor belt: a fresh drone enters at the gate, everyone moves out one slot, and the drone at the tip, which has been airborne longest, goes home to swap its battery.</p>
+<p><strong>Mechanism</strong> (<code>cdawn/autonomy/conveyor.py</code>):</p>
+<ul><li><strong>The clock.</strong> Step j happens at <code>Clock.step_time(j)</code>. The first <code>n_slots</code> steps (filling the line) are one fill period apart; then one rotation period apart. Both depend only on the live parameters and the manifest, so every drone computes the same times.</li><li><strong>The roster.</strong> Step j belongs to <code>Roster.owner(j)</code>: the manifest's vehicles in sysid order, round robin over the first <code>fleet_needed</code>. Every drone computes the same owner without a message, so two drones can never launch on the same step even if neither hears anything.</li><li><strong>Where a drone is.</strong> From its entry step e alone: take-off before step e; entry into slot 1; on station, slot (j − e) → (j − e + 1) at each step j; at step e + n_slots it climbs straight up to the return layer, flies home on it, waits over its pad until its landing slot, descends, and is ready again <code>landing_budget_s + battery_swap_s</code> after the descent began.</li><li><strong>Not ready on its turn</strong> (charging, lost, stopped): it does not launch, the slot stays empty, and the hole rides outward and leaves at the tip.</li><li><strong>Rules.</strong> (1) The schedule needs no message. (2) A message may always make a drone hold. (3) Nothing moves a drone off its schedule except the safety layer.</li></ul>
+<p>Of the 24 drones, 14 (<code>fleet_needed</code>) rotate through the line; the other 10 are spares for outer search, bridges and emergencies.</p>
+<h2 id="period"><a class="anchor" href="#period" aria-hidden="true">#</a>The hand-over period</h2>
+<p><strong>In one sentence:</strong> the usable battery, divided by the number of slots, never shorter than one landing plus one take-off on the apron.</p>
+<p>From <code>formation._period</code> and <code>_sizing</code>:</p>
+<ul><li>budget = T_MAX − take-off time − landing budget (36.5 s) − landing reserve (20 s).</li><li>A drone spends <code>n_slots</code> periods on station, then flies home (<code>t_home</code>) and lands.</li><li>With no waiting, the longest period is (budget − t_home) / n_slots.</li><li>Floors: never below <code>p_min</code> = landing + take-off (the apron works one vertical move at a time), and never below the time one step takes.</li><li>Alternative: if a landing would collide with the next take-off, the drone waits for the n-th step after leaving; then the period is budget / (n_slots + n), and the first n late enough that also keeps the apron clear is taken.</li><li>An apron rule: the next leaver must not reach the apron before this lander is one separation below the return layer.</li><li>The designer takes the longest period that satisfies all of these.</li></ul>
+<p>Results: <strong>90.85 s</strong> (judged), <strong>80.0 s</strong> (T_MAX 15, with 9 slots), <strong>74.0 s</strong> (R_COMM 50, with 14 slots). Because each drone's sortie is n_slots periods plus its trips, it fits inside T_MAX by construction: the longest sortie in flight (a) was 1161.5 s of 1200; at T_MAX 15, 861.5 s of 900.</p>
+<details class="qa" id="qs-period"><summary>Why is the T_MAX 15 period shorter, not longer?</summary><div class="ans"><p>Less battery means fewer periods fit. The designer cut the line to 9 slots (less battery to spend on station) and the period to 80 s; the line covers 51 % of the forest instead of 69 %.</p></div></details>
+<h2 id="radio"><a class="anchor" href="#radio" aria-hidden="true">#</a>The radio model</h2>
+<p>uavsim has no radio, so ours stands in (<code>cdawn/comms/link.py</code>, <code>network.py</code>). The values are assumptions, stated on slide 3.</p>
+<ul><li><strong>Link exists</strong> only if distance d ≤ R_COMM (read live, capped at <code>r_comm_ceiling_m</code> 100 m).</li><li><strong>SNR(d)</strong> = SNR_edge + 10 · n · log10(R_COMM / d), with SNR_edge = 10 dB and path-loss exponent n = 2.2.</li><li><strong>Bit error rate</strong> (BPSK) = 0.5 · erfc(√SNR), combined independently with the evaluators' operator BER.</li><li><strong>Packet error rate</strong> = 1 − (1 − BER)^(8L) for L bytes; the evaluators' packet-loss setting is applied on top.</li><li><strong>Timing:</strong> 2 Mbit/s, 2 ms processing per hop, 12 B header.</li><li><strong>Retries:</strong> up to 4 retries per hop (5 attempts).</li><li><strong>Packets:</strong> report 40 B; image 16,384 B sent as 16 fragments of 1 kB; time-to-live 300 s.</li><li><strong>Adaptation:</strong> each radio estimates a link's BER from its own acknowledged and failed attempts, picks the fragment size for best throughput, and repeats a report until per-hop delivery reaches 0.997 (at most 64 attempts).</li><li><strong>Priorities:</strong> report > image > plan > candidate > telemetry > coverage.</li></ul>
+<details class="qa" id="qs-100"><summary>Why 100 m?</summary><div class="ans"><p>It is the organisers' R_COMM, the range at which their problem says two drones can talk. Our model treats it as a hard edge and adds bit errors inside it; the cap stops a changed .yaml from giving us a longer radio than the stated maximum.</p></div></details>
+<h2 id="etx"><a class="anchor" href="#etx" aria-hidden="true">#</a>ETX routing</h2>
+<p><strong>Idea.</strong> Prefer the route that needs the fewest transmissions in expectation, not the fewest hops.</p>
+<ul><li>Link weight: ETX = 1 / (1 − PER), using the packet error rate of a reference packet.</li><li>The GCS-rooted shortest path (Dijkstra) is recomputed every tick from the links that exist.</li><li>Two good hops (ETX ≈ 1 each) beat one marginal hop (ETX 3 or more).</li><li>Origin: De Couto et al., MobiCom 2003 (<a href="prior-art.html#etx">Literature review</a>).</li></ul>
+<h2 id="store-forward"><a class="anchor" href="#store-forward" aria-hidden="true">#</a>Store-and-forward</h2>
+<p><strong>Idea.</strong> If there is no route, keep the packet and carry it; deliver when a route appears.</p>
+<ul><li>A packet that runs out of retries stays at the furthest node it reached and is retried from there.</li><li>A drone with no route at all keeps its reports queued (it is a data mule) and flies them home or back into range.</li><li><strong>Agent reporting</strong> (<code>agent.py</code>): a find is not done until a GCS plan lists the marker with its image complete. Until then the drone re-sends it every <code>plan_refresh_s</code> (10 s) while a route exists. That is why flight (a) shows 30 report packets for 9 sites.</li><li>Cost: finds made out of range arrive late. That is 8 of 55 finds, 86–579 s late (see <a href="limits.html#late">Limitations</a>).</li></ul>
+<h2 id="loss"><a class="anchor" href="#loss" aria-hidden="true">#</a>Loss detection</h2>
+<p>Two paths in <code>gcs.py</code>:</p>
+<ol><li><strong>Switched off by our panel or inject file.</strong> <code>switch_off()</code> is called and the GCS declares the drone lost at once (reason <code>switched_off</code>). The 0.2 s and 0.5 s on the slides are the drone's silence at that moment.</li><li><strong>Silent failure</strong> (a dead radio, a crash). <code>_chain_says_lost</code>: the GCS counts silence as evidence only where a route to the drone should exist, that is, when chain neighbours report that they do not hear it although its last position is within their reach. Timeout <code>heartbeat_timeout_s</code> 5 s, raised automatically when measured telemetry delivery is poor. The inject module's <code>radio {name, on}</code> command creates exactly this case.</li></ol>
+<p>During its own outage the GCS does not count the silence against any drone.</p>
+<div class="box warn"><p class="lbl">Be precise</p><p>If a judge asks "how do you detect a failure in 0.2 s?", the answer is path 1. Say that an unannounced failure takes at least the 5 s heartbeat timeout, and that the recovery afterwards is the same.</p></div>
+<h2 id="bridges"><a class="anchor" href="#bridges" aria-hidden="true">#</a>Bridges and spares</h2>
+<p>When a line drone is lost (<code>bridge.py</code>):</p>
+<ol><li>Its future launch turns pass at once to a spare (one "hand-over after a loss" on slide 12).</li><li>A spare is ordered to fly the lost drone's scheduled point as a <strong>bridge</strong>, at least one separation above the search layer (cruising two separations up), so it never shares a layer with the line. The order goes <code>bridge_wait_s</code> (10 s) after silence; for a switch-off, as soon as a spare is free.</li><li>The bridge rides the hole outward with the conveyor and leaves when the hole reaches the last slot.</li><li><strong>No spare free:</strong> the line holds one step and shortens from the far end (logged as <code>bridge_none</code>, retried). In flight (c)–(e) that lasted 80 s after the mid-line loss.</li></ol>
+<h2 id="safety"><a class="anchor" href="#safety" aria-hidden="true">#</a>The safety filter</h2>
+<p>Every setpoint passes through <code>SafetyLayer.filter</code> (<code>cdawn/autonomy/safety.py</code>). The backend accepts only a <code>SafeSetpoint</code>, and that type can be built only by the filter (a private token); a test proves a bypass raises.</p>
+<ul><li><strong>Separation:</strong> sep = R_SAFE + 5 m buffer = 25 m.</li><li><strong>Conflict test:</strong> a neighbour is inside sep now, or the closest point of approach falls inside sep within <code>cpa_horizon_s</code> 6 s.</li><li><strong>Avoidance:</strong> sampled reciprocal velocity obstacles (van den Berg et al.). Candidates: 16 headings × 4 speeds plus climb, hold and descent rates. Cost = deviation from the wanted velocity + conflict penalty + a right-of-way bias 0.25. Each drone takes half the avoidance; a landing drone takes none.</li><li><strong>Geofence:</strong> the stopping point (and the path to it) is kept 1 m inside the fence.</li><li><strong>RTL is refused</strong> in the uavsim backend (<code>link.py</code>, <code>FORBIDDEN_MODE_IDS</code>): in uavsim "home" is the forest centre, so RTL would fly into the forest across the layers.</li></ul>
+<div class="box note"><p class="lbl">A wording trap</p><p>The Stage 2 report says the filter "separates them vertically". The code picks a 3-D velocity from a sampled set, which may climb, hold or descend. Describe it as the code does.</p></div>
+<p>In flight (a) the filter acted on 251 occasions (<code>safety_interventions_acting</code>), most of them over the apron. The closest pair was still 24.99 m.</p>
+<h2 id="layers"><a class="anchor" href="#layers" aria-hidden="true">#</a>Altitude layers</h2>
+<ul><li><strong>Search and outbound:</strong> 20 m above ground.</li><li><strong>Return:</strong> 25 m higher (45 m), so a drone flying home never crosses the line's layer.</li><li><strong>Outer search (spares):</strong> above both.</li><li><strong>Apron:</strong> one vertical movement at a time; pads 6 m apart. The organisers count a drone as airborne above 1 m, so two simultaneous lifts from neighbouring pads would breach R_SAFE; the schedule never does that unless the designer proves the lander's pad stays clear of the departure track.</li></ul>
+<h2 id="geofence"><a class="anchor" href="#geofence" aria-hidden="true">#</a>Geofence</h2>
+<p>From the organisers' e-mail of 30 November, an L shape:</p>
+<ul><li>forest: x, y ∈ [−500, 500] m;</li><li>corridor: x ∈ [−600, −500];</li><li>apron: x ∈ [−630, −600], y ∈ [−21, 21].</li></ul>
+<p>Planned points keep <code>geofence_margin_m</code> 2 m inside; the safety filter keeps the stopping point 1 m inside. Checked after each flight on the organisers' pose log by <code>tools/uavsim_fence_check.py</code>: 0 drones outside in all six flights.</p>
+<h2 id="emergency"><a class="anchor" href="#emergency" aria-hidden="true">#</a>Emergency dispatch</h2>
+<p>When the operator marks an emergency region (<code>residual.Planner.mark</code>):</p>
+<ol><li>The GCS raises the search belief there.</li><li>If the line can turn to it early and safely, it does.</li><li>Otherwise it sends a spare <strong>only when the spare's checked route</strong> (separation, battery, landing place, geofence) <strong>arrives before the line would</strong>.</li></ol>
+<p>In flight (c)–(e): the line was due in 350.5 s; turning early was not safe; the first spare route that beat the line was found 203.5 s after the mark; gimbal_17 launched, came within 20 m at 298.1 s and was overhead at 333.6 s.</p>
+<details class="qa" id="qs-emerg"><summary>Could it be faster?</summary><div class="ans"><p>Yes, by holding one spare airborne near the gate, ready to go. That trades battery and apron time for response time; the submitted code does not do it. We kept the rule that a dispatch never crosses a hard limit.</p></div></details>
+<h2 id="params-live"><a class="anchor" href="#params-live" aria-hidden="true">#</a>Live parameter changes</h2>
+<p>The GCS re-reads <code>params.yaml</code> while flying. A new R_COMM, R_SAFE or T_MAX re-runs the same designer; a live T_MAX change rescales every battery's capacity at once.</p>
+<p>Evidence (uavsim, before the hand-in, Stage 2 report): in flight Q2, T_MAX was cut from 20 to 10 minutes at 300 s. The line unwound, a shorter-period line took its place at 832.5 s (the twin predicted 837.0 s), the longest sortie was 561.7 s against the new 600 s, and the closest pair 25.00 m. Live T_MAX changes were flown in Q2 and Q5. The finale flights (b) changed the .yaml before the start.</p>
+<h2 id="hardware"><a class="anchor" href="#hardware" aria-hidden="true">#</a>Sim-to-hardware</h2>
+<p>Only the backend changes; the autonomy already speaks MAVLink and ROS 2. Full chapter: <a href="hardware.html">From simulation to hardware</a>.</p>
+<h2 id="twin"><a class="anchor" href="#twin" aria-hidden="true">#</a>Twin and uavsim</h2>
+<div class="tbl"><table><thead><tr><th></th><th>Twin</th><th>uavsim</th></tr></thead><tbody><tr><td>Aircraft</td><td>kinematic models</td><td>ArduPilot SITL (Copter 4.7.1), Gazebo Harmonic</td></tr><tr><td>Camera</td><td>modelled detection</td><td>rendered frames over ROS 2, OpenCV ArUco</td></tr><tr><td>Same code</td><td>GCS, agent, planner, radio</td><td>GCS, agent, planner, radio</td></tr><tr><td>Wall time</td><td>median 457 s per flight</td><td>about 10 h per 1 km flight</td></tr><tr><td>Used for</td><td>many seeds, statistics, screening</td><td>proof of what depends on the aircraft: separation, flight times, landing, detection</td></tr></tbody></table></div>
+<p>In the Stage 2 report, 7 of 11 quantities compared on the same layout agree between the two (equal counts, event times within 5 s).</p>
+<nav class="pn" aria-label="Previous and next chapter"><a class="prev" rel="prev" href="cheatsheet.html"><span>Previous</span>3. Numbers cheat-sheet</a><a class="next" rel="next" href="hardware.html"><span>Next</span>5. From simulation to hardware</a></nav>
+<p class="keys">Keys: <kbd>/</kbd> search · <kbd>[</kbd> previous chapter · <kbd>]</kbd> next chapter · <kbd>t</kbd> top</p>
+</main>
+<aside class="toc" aria-label="On this page"><p class="otitle">On this page</p><ul><li class="l2"><a href="#architecture">Architecture and the truth boundary</a></li><li class="l2"><a href="#designer">The line designer</a></li><li class="l2"><a href="#rotation">Clock-slot rotation</a></li><li class="l2"><a href="#period">The hand-over period</a></li><li class="l2"><a href="#radio">The radio model</a></li><li class="l2"><a href="#etx">ETX routing</a></li><li class="l2"><a href="#store-forward">Store-and-forward</a></li><li class="l2"><a href="#loss">Loss detection</a></li><li class="l2"><a href="#bridges">Bridges and spares</a></li><li class="l2"><a href="#safety">The safety filter</a></li><li class="l2"><a href="#layers">Altitude layers</a></li><li class="l2"><a href="#geofence">Geofence</a></li><li class="l2"><a href="#emergency">Emergency dispatch</a></li><li class="l2"><a href="#params-live">Live parameter changes</a></li><li class="l2"><a href="#hardware">Sim-to-hardware</a></li><li class="l2"><a href="#twin">Twin and uavsim</a></li></ul></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/book.js"></script>
+</body>
+</html>

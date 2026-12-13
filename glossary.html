@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11. Glossary · C-DAWN finale study book</title>
+<link rel="stylesheet" href="assets/book.css">
+<script>try{var t=localStorage.getItem('book-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body data-page="glossary">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <button class="menu" type="button" aria-controls="side" aria-expanded="false">Contents</button>
+  <a class="brand" href="index.html">C-DAWN · Finale study book</a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the book  ( / )" autocomplete="off" aria-label="Search the book">
+    <div id="results" class="results" hidden></div>
+  </div>
+  <button class="theme" type="button" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="wrap">
+<nav class="side" id="side" aria-label="Book contents">
+<p class="part">Start here</p><ul>
+<li><a href="index.html">How to use this book</a>
+</li>
+</ul>
+<p class="part">The talk</p><ul>
+<li><a href="pitch.html">1. The pitch, slide by slide</a>
+</li>
+<li><a href="numbers.html">2. Every number explained</a>
+</li>
+<li><a href="cheatsheet.html">3. Numbers cheat-sheet</a>
+</li>
+</ul>
+<p class="part">The system</p><ul>
+<li><a href="system.html">4. System deep dive</a>
+</li>
+<li><a href="hardware.html">5. From simulation to hardware</a>
+</li>
+</ul>
+<p class="part">Background</p><ul>
+<li><a href="background.html">6. Background a judge assumes</a>
+</li>
+<li><a href="prior-art.html">7. Literature review in depth</a>
+</li>
+<li><a href="regulation.html">8. Regulation and safety in India</a>
+</li>
+</ul>
+<p class="part">Defending it</p><ul>
+<li><a href="qa.html">9. Professors&#x27; Q&amp;A bank</a>
+</li>
+<li><a href="limits.html">10. Limitations and future work</a>
+</li>
+<li><a href="glossary.html" class="on" aria-current="page">11. Glossary</a>
+</li>
+</ul>
+<p class="part">Archive</p><ul><li><a href="course.html">Original 7-day course, flashcards, animated diagrams</a></li></ul>
+</nav>
+<main id="main">
+<p class="crumb">Defending it</p>
+<h1>11. Glossary</h1>
+<p class="lead">Every term, abbreviation and code name used in the deck and this book, alphabetically. Search (<kbd>/</kbd>) finds them too.</p>
+<div class="tbl"><table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td><strong>AGL</strong></td><td>Above ground level. Search layer 20 m AGL, return layer 45 m AGL.</td></tr><tr><td><strong>Apron</strong></td><td>The take-off and landing area beside the GCS, x ∈ [−630, −600], y ∈ [−21, 21] m; 24 pads 6 m apart. One vertical move at a time.</td></tr><tr><td><strong>ArduPilot / ArduCopter</strong></td><td>Open-source autopilot firmware; ArduCopter is its multirotor version. uavsim runs it as SITL (Copter 4.7.1).</td></tr><tr><td><strong>ArUco</strong></td><td>Square fiducial markers with an id; the sites carry ArUco plates.</td></tr><tr><td><strong>Archive</strong></td><td>The organisers' run record <code>hackatoons_&lt;UTC&gt;.tar.gz</code>, holding every drone's pose at 10 Hz. Submitted unmodified.</td></tr><tr><td><strong>BER</strong></td><td>Bit error rate.</td></tr><tr><td><strong>BPSK</strong></td><td>Binary phase-shift keying, the modulation in our radio model.</td></tr><tr><td><strong>Bridge</strong></td><td>A spare sent to fly a lost drone's slot, one separation above the search layer, until the hole leaves the line.</td></tr><tr><td><strong><code>bridge_none</code></strong></td><td>Log event: a bridge was needed but no spare was free; retried.</td></tr><tr><td><strong>BVLOS</strong></td><td>Beyond visual line of sight. Needs specific permission in India.</td></tr><tr><td><strong>c68721a</strong></td><td>The submitted code, tag <code>stage2-submission</code>. Every finale flight ran it.</td></tr><tr><td><strong>CBBA</strong></td><td>Consensus-based bundle algorithm (Choi, Brunet &amp; How 2009): decentralised task allocation by auction and consensus.</td></tr><tr><td><strong>Clock slot</strong></td><td>Where a drone must be at time t, computed from GPS time and its roster entry alone.</td></tr><tr><td><strong>Conveyor step / hand-over</strong></td><td>Fresh drone enters slot 1, every drone moves out one slot, the tip drone goes home. 31 on the clock + 1 after a loss = 32 in flight (c)–(e).</td></tr><tr><td><strong>CPA</strong></td><td>Closest point of approach; the safety filter predicts it 6 s ahead.</td></tr><tr><td><strong>Designer</strong></td><td>The line designer in <code>formation.py</code>: slots, spacing, period and fleet from the live parameters.</td></tr><tr><td><strong>DGCA</strong></td><td>Directorate General of Civil Aviation, India's aviation regulator.</td></tr><tr><td><strong>Digital Sky</strong></td><td>DGCA's online single-window platform for drones, including the airspace map.</td></tr><tr><td><strong>Downtime (search-line)</strong></td><td>Time any line drone on station had no route to the GCS. 0 s in every uavsim flight without a failure.</td></tr><tr><td><strong>DTN</strong></td><td>Delay-tolerant networking: store, carry, forward.</td></tr><tr><td><strong>EKF</strong></td><td>Extended Kalman filter: the autopilot's state estimator.</td></tr><tr><td><strong>Emergency region</strong></td><td>An area the operator marks; a spare is sent when its route beats the line.</td></tr><tr><td><strong>ENU / NED</strong></td><td>East-north-up (ROS, organisers' logs) and north-east-down (autopilot) frames.</td></tr><tr><td><strong>ETX</strong></td><td>Expected transmission count of a link, 1 / (1 − PER); routes minimise its sum.</td></tr><tr><td><strong>finA, finA2, finCD, finCD2, finB15, finB50</strong></td><td>Row names of the six finale flights in <code>flights.json</code>.</td></tr><tr><td><strong><code>fin_a_b100</code></strong></td><td>Flight (a), the Stage 2 scenario on the hand-in layout.</td></tr><tr><td><strong><code>fin_cdef_s1734</code></strong></td><td>The disturbed flight (c)–(e) on the hand-in layout.</td></tr><tr><td><strong><code>fin_b_tm15_s1734</code> / <code>fin_b_r50_s1734</code></strong></td><td>Flight (b) with T_MAX 15 min / R_COMM 50 m.</td></tr><tr><td><strong><code>fin_a_s1702</code> / <code>fin_cdef_s1702</code></strong></td><td>Flights (a) and (c)–(e) on the second layout (seed 1702828741).</td></tr><tr><td><strong><code>fleet_needed</code></strong></td><td>Drones in the round-robin roster: 14 at judged settings; the rest are spares.</td></tr><tr><td><strong>Gate (relay)</strong></td><td>Slot 1, beside the GCS; relays only. Every packet passes through it.</td></tr><tr><td><strong>GCS</strong></td><td>Ground control station, at x = −615 m.</td></tr><tr><td><strong>Geofence</strong></td><td>The L-shaped allowed area: forest, corridor and apron (organisers' e-mail of 30 Nov).</td></tr><tr><td><strong>GUIDED</strong></td><td>ArduPilot mode taking targets from a companion computer over MAVLink.</td></tr><tr><td><strong>Homothety</strong></td><td>Scaling about a point. The line shortens near the edge by scaling every slot about the pivot.</td></tr><tr><td><strong><code>inject_q3r_ab</code></strong></td><td>The inject file for the five disturbances in flights (c)–(e).</td></tr><tr><td><strong>Layout seed</strong></td><td>The number that fixes where and when the sites appear: 1734979148 (hand-in), 1702828741 (second).</td></tr><tr><td><strong>Line drone</strong></td><td>A drone in slots 2–11: searches and relays.</td></tr><tr><td><strong>MANET</strong></td><td>Mobile ad hoc network.</td></tr><tr><td><strong>Manifest</strong></td><td>The organisers' list of vehicles, pads and world; our only source of world facts.</td></tr><tr><td><strong>MAVLink</strong></td><td>Message protocol between autopilots, companion computers and ground stations.</td></tr><tr><td><strong>Mule</strong></td><td>A drone carrying data with no route; delivers when back in range.</td></tr><tr><td><strong>Packet loss</strong></td><td>1 − delivered/originated over all packets on our radio model.</td></tr><tr><td><strong>PDR</strong></td><td>Packet delivery ratio.</td></tr><tr><td><strong>PER</strong></td><td>Packet error rate, 1 − (1 − BER)^(8L).</td></tr><tr><td><strong>Period</strong></td><td>Time between conveyor steps: 90.85 s judged, 80.0 s at T_MAX 15, 74.0 s at R_COMM 50.</td></tr><tr><td><strong>Pivot</strong></td><td>The point the line turns about: the gate.</td></tr><tr><td><strong>PPS</strong></td><td>Pulse per second from a GPS receiver; can discipline a computer's clock.</td></tr><tr><td><strong>R_COMM</strong></td><td>Radio range parameter, 100 m judged.</td></tr><tr><td><strong>R_SAFE</strong></td><td>Minimum separation, 20 m judged; planning keeps R_SAFE + 5 m.</td></tr><tr><td><strong>Roster</strong></td><td>Who launches at each step: vehicles in sysid order, round robin over <code>fleet_needed</code>.</td></tr><tr><td><strong>ROS 2</strong></td><td>Robot middleware; uavsim serves camera frames over it.</td></tr><tr><td><strong>RTL</strong></td><td>Return to launch. Refused in our code.</td></tr><tr><td><strong>RVO / ORCA</strong></td><td>Reciprocal velocity obstacles / optimal reciprocal collision avoidance.</td></tr><tr><td><strong>Separation buffer</strong></td><td>5 m added to R_SAFE in planning and in the filter.</td></tr><tr><td><strong>SITL</strong></td><td>Software in the loop: real autopilot code on a computer.</td></tr><tr><td><strong>Slot</strong></td><td>A position on the line, 1 (gate) to 11 (tip).</td></tr><tr><td><strong>SNR</strong></td><td>Signal-to-noise ratio. 10 dB at R_COMM in our model.</td></tr><tr><td><strong>Spare</strong></td><td>A drone outside the roster: outer search, bridges, emergencies. 10 of 24 at judged settings.</td></tr><tr><td><strong>Store-and-forward</strong></td><td>Keep a packet when there is no route; forward when one appears.</td></tr><tr><td><strong>T_MAX</strong></td><td>Battery endurance per sortie, 20 min judged.</td></tr><tr><td><strong>Truth boundary</strong></td><td>What a drone may know: own camera, own telemetry, radio, manifest. Enforced by a test.</td></tr><tr><td><strong>Twin</strong></td><td>Our own fast simulator: the same GCS, agent, planner and radio code on kinematic aircraft.</td></tr><tr><td><strong>uavsim</strong></td><td>The organisers' simulator: ArduPilot SITL + Gazebo Harmonic + ROS 2.</td></tr><tr><td><strong>Within 10 s</strong></td><td>A find whose report and complete image reached the GCS within 10 s of detection.</td></tr></tbody></table></div>
+<nav class="pn" aria-label="Previous and next chapter"><a class="prev" rel="prev" href="limits.html"><span>Previous</span>10. Limitations and future work</a></nav>
+<p class="keys">Keys: <kbd>/</kbd> search · <kbd>[</kbd> previous chapter · <kbd>]</kbd> next chapter · <kbd>t</kbd> top</p>
+</main>
+<aside class="toc" aria-label="On this page"></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/book.js"></script>
+</body>
+</html>

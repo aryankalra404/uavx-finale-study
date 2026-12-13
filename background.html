@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. Background a judge assumes · C-DAWN finale study book</title>
+<link rel="stylesheet" href="assets/book.css">
+<script>try{var t=localStorage.getItem('book-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body data-page="background">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <button class="menu" type="button" aria-controls="side" aria-expanded="false">Contents</button>
+  <a class="brand" href="index.html">C-DAWN · Finale study book</a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the book  ( / )" autocomplete="off" aria-label="Search the book">
+    <div id="results" class="results" hidden></div>
+  </div>
+  <button class="theme" type="button" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="wrap">
+<nav class="side" id="side" aria-label="Book contents">
+<p class="part">Start here</p><ul>
+<li><a href="index.html">How to use this book</a>
+</li>
+</ul>
+<p class="part">The talk</p><ul>
+<li><a href="pitch.html">1. The pitch, slide by slide</a>
+</li>
+<li><a href="numbers.html">2. Every number explained</a>
+</li>
+<li><a href="cheatsheet.html">3. Numbers cheat-sheet</a>
+</li>
+</ul>
+<p class="part">The system</p><ul>
+<li><a href="system.html">4. System deep dive</a>
+</li>
+<li><a href="hardware.html">5. From simulation to hardware</a>
+</li>
+</ul>
+<p class="part">Background</p><ul>
+<li><a href="background.html" class="on" aria-current="page">6. Background a judge assumes</a>
+<ul class="sub"><li><a href="#mavlink">MAVLink</a></li><li><a href="#modes">ArduPilot flight modes</a></li><li><a href="#ros2">ROS 2</a></li><li><a href="#sitl">Gazebo and SITL</a></li><li><a href="#aruco">ArUco markers</a></li><li><a href="#radio">Radio basics</a></li><li><a href="#etx">ETX routing</a></li><li><a href="#dtn">Delay-tolerant networking</a></li><li><a href="#graphs">Graphs and connectivity</a></li><li><a href="#coverage">Coverage path planning</a></li><li><a href="#avoidance">Collision avoidance</a></li><li><a href="#battery">Battery endurance</a></li></ul>
+</li>
+<li><a href="prior-art.html">7. Literature review in depth</a>
+</li>
+<li><a href="regulation.html">8. Regulation and safety in India</a>
+</li>
+</ul>
+<p class="part">Defending it</p><ul>
+<li><a href="qa.html">9. Professors&#x27; Q&amp;A bank</a>
+</li>
+<li><a href="limits.html">10. Limitations and future work</a>
+</li>
+<li><a href="glossary.html">11. Glossary</a>
+</li>
+</ul>
+<p class="part">Archive</p><ul><li><a href="course.html">Original 7-day course, flashcards, animated diagrams</a></li></ul>
+</nav>
+<main id="main">
+<p class="crumb">Background</p>
+<h1>6. Background a judge assumes</h1>
+<p class="lead">The textbook knowledge behind the talk, at the level a professor in guidance, control or networking expects you to have without looking it up. Each section ends with how C-DAWN uses the idea and a question you might be asked. Where a number is ours, the simulator is named.</p>
+<h2 id="mavlink"><a class="anchor" href="#mavlink" aria-hidden="true">#</a>MAVLink</h2>
+<p><strong>What it is.</strong> A lightweight binary message protocol between drones, autopilots, companion computers and ground stations. Each message has an id, a source system id and component id, and a fixed set of fields; a checksum protects it. MAVLink 2 adds message signing and extension fields.</p>
+<p><strong>Messages you should know:</strong></p>
+<ul><li><code>HEARTBEAT</code>: sent about once a second by every system; carries the vehicle type, autopilot and current mode. Missing heartbeats are how a link loss is noticed.</li><li><code>COMMAND_LONG</code> / <code>COMMAND_ACK</code>: a command (arm, take off, set mode, point the gimbal) and its acknowledgement.</li><li><code>SET_POSITION_TARGET_LOCAL_NED</code> / <code>SET_POSITION_TARGET_GLOBAL_INT</code>: position, velocity or acceleration targets for GUIDED mode.</li><li><code>GLOBAL_POSITION_INT</code>, <code>LOCAL_POSITION_NED</code>, <code>ATTITUDE</code>: telemetry.</li><li><code>SYSTEM_TIME</code>, <code>TIMESYNC</code>: clocks (<a href="https://mavlink.io/en/services/timesync.html">MAVLink timesync</a>).</li></ul>
+<p><strong>Frames.</strong> NED (north, east, down) is the autopilot's local frame; ROS and the organisers' logs use ENU (east, north, up). Mixing them flips signs and swaps axes.</p>
+<p><strong>In C-DAWN.</strong> The uavsim backend speaks MAVLink to each ArduPilot SITL instance; every command is a safe setpoint in GUIDED mode; RTL modes are refused in the link layer.</p>
+<details class="qa" id="qb-mav"><summary>Why not use MAVLink itself as the swarm's radio protocol?</summary><div class="ans"><p>MAVLink is a message format, not a network. It defines no multi-hop routing, no store-and-forward and no priorities between finds and telemetry. Our messages ride on our own network layer (ETX routing, per-hop retries, store-and-forward), which is what the communication criterion measures.</p></div></details>
+<h2 id="modes"><a class="anchor" href="#modes" aria-hidden="true">#</a>ArduPilot flight modes</h2>
+<p>ArduCopter modes you should be able to name and explain:</p>
+<div class="tbl"><table><thead><tr><th>Mode</th><th>What it does</th><th>Relevance</th></tr></thead><tbody><tr><td>STABILIZE</td><td>Pilot controls attitude; no position hold</td><td>manual flying</td></tr><tr><td>ALT_HOLD</td><td>Holds altitude; pilot controls attitude</td><td>manual</td></tr><tr><td>LOITER</td><td>Holds position with GPS</td><td>safety pilot fallback</td></tr><tr><td>AUTO</td><td>Flies a stored mission of waypoints</td><td>not used: our plan changes in flight</td></tr><tr><td>GUIDED</td><td>Takes targets from a GCS or companion computer over MAVLink</td><td><strong>what C-DAWN uses</strong></td></tr><tr><td>RTL</td><td>Climbs to a set height and flies straight home, then lands</td><td><strong>refused</strong>: crosses our layers and the apron</td></tr><tr><td>LAND</td><td>Descends and lands where it is</td><td>used at the pad</td></tr><tr><td>BRAKE</td><td>Stops as fast as possible and holds</td><td>an emergency stop</td></tr></tbody></table></div>
+<p><strong>Arming checks.</strong> ArduPilot refuses to arm unless its pre-arm checks pass (GPS fix, EKF healthy, compass, battery). <strong>Failsafes</strong> (radio, GCS, battery, EKF) each trigger a configured action: see <a href="hardware.html#fc">Hardware: failsafes</a>.</p>
+<h2 id="ros2"><a class="anchor" href="#ros2" aria-hidden="true">#</a>ROS 2</h2>
+<p><strong>What it is.</strong> A middleware for robot software: programs (<strong>nodes</strong>) exchange typed messages over named <strong>topics</strong> (publish/subscribe), call <strong>services</strong> (request/response) and run <strong>actions</strong> (long tasks with feedback). ROS 2 uses DDS underneath, so nodes find each other without a central master.</p>
+<p><strong>Quality of service.</strong> Each topic has a QoS profile: reliable or best-effort, history depth, durability. Camera images are usually best-effort: a late frame is worthless.</p>
+<p><strong>In uavsim and C-DAWN.</strong> Each drone's camera publishes on <code>/&lt;drone&gt;/gimbal_cam/image_raw</code> (640 × 480, 10 Hz nominal). Our agent subscribes to its own drone's camera topic only; reading any other topic that carries ground truth would fail our truth-boundary test.</p>
+<h2 id="sitl"><a class="anchor" href="#sitl" aria-hidden="true">#</a>Gazebo and SITL</h2>
+<ul><li><strong>SITL (software in the loop):</strong> the real autopilot code (ArduPilot) compiled to run on a computer instead of a flight controller, connected to a simulated vehicle. The same parameters, modes, failsafes and MAVLink as on hardware.</li><li><strong>Gazebo (Harmonic):</strong> a physics and rendering simulator. It supplies the vehicle dynamics to SITL, the world (forest, pads, plates), and rendered camera images.</li><li><strong>uavsim</strong> (the organisers' tool) combines ArduPilot SITL (Copter 4.7.1), Gazebo Harmonic and ROS 2 Humble for 24 drones and records every drone's pose at 10 Hz in the run archive.</li><li><strong>Real-time factor.</strong> With 24 drones and rendered cameras, uavsim ran far slower than real time on our hardware: about 10 h of wall time for a 47-minute mission.</li></ul>
+<details class="qa" id="qb-sitl"><summary>What does SITL prove, and what does it not?</summary><div class="ans"><p>It proves that the autopilot interface, mode logic, flight times, separation under real ArduPilot control, and detection in rendered frames work. It does not prove the radio (uavsim has none: ours is a model), real sensor noise, wind, GPS error or real camera optics. That is why the hardware ladder starts with measuring the radio.</p></div></details>
+<h2 id="aruco"><a class="anchor" href="#aruco" aria-hidden="true">#</a>ArUco markers</h2>
+<p><strong>What they are.</strong> Square fiducial markers: a black border around an n × n grid of black and white cells encoding an id from a dictionary chosen so that ids differ by many bits (robust to errors and rotations). Introduced by Garrido-Jurado et al. (Pattern Recognition, 2014).</p>
+<p><strong>Detection pipeline (OpenCV):</strong></p>
+<ol><li>Adaptive thresholding of the grey image.</li><li>Find contours; keep those that approximate a convex quadrilateral of plausible size (<code>minMarkerPerimeterRate</code> and others).</li><li>Remove perspective (homography) to a square; sample the cells.</li><li>Check the border is black and decode the id against the dictionary, allowing a few bit errors.</li><li>Refine corners (optional).</li></ol>
+<p><strong>Pose and geolocation.</strong> With the camera model and the drone's pose, the marker's pixel position gives a ray to the ground; at a known height above flat ground it gives a ground position. Our mean geolocation error in uavsim flight (a) was 0.36 m.</p>
+<p><strong>Failure modes:</strong> too few pixels per cell (distance), blur, glare, partial occlusion by trees, and false decodes on small noisy blobs (our one false report: a 6.1 px patch, uavsim second layout).</p>
+<h2 id="radio"><a class="anchor" href="#radio" aria-hidden="true">#</a>Radio basics</h2>
+<p><strong>Path loss.</strong> Received power falls with distance d as d^(−n). The <strong>path-loss exponent</strong> n is 2 in free space, higher with obstacles and ground reflections (textbook values for cluttered or urban settings are around 3 and above). In decibels: PL(d) = PL(d₀) + 10 n log10(d / d₀).</p>
+<p><strong>SNR.</strong> Signal-to-noise ratio, in dB. Higher SNR, fewer bit errors. Our model sets SNR to 10 dB at the edge (d = R_COMM) and adds 10 n log10(R_COMM / d) inside, with n = 2.2.</p>
+<p><strong>BPSK.</strong> Binary phase-shift keying: one bit per symbol, two phases. Its bit error rate in white noise is 0.5 · erfc(√(Eb/N0)). It is the most robust simple modulation, a conservative choice for a model.</p>
+<p><strong>Packet error rate.</strong> For L bytes with independent bit errors: PER = 1 − (1 − BER)^(8L). Longer packets fail more often, which is why the 16 kB image is sent in 1 kB fragments and the 40 B report goes first.</p>
+<p><strong>Why 100 m?</strong> It is the organisers' R_COMM. Physically, a low-power radio on a small drone can be limited to around that by antenna, power and regulation; real range must be measured (<a href="hardware.html#radio">Hardware: radios</a>).</p>
+<p><strong>Throughput and latency per hop.</strong> Time to send = header + payload bits / data rate + processing; at 2 Mbit/s a 1 kB fragment takes about 4 ms plus 2 ms processing per hop in our model. A 12-hop report takes tens of milliseconds, well inside the 0.43 s median find-to-GCS measured in uavsim flight (a); the measured figure includes everything between the detection and the GCS logging it, queueing included.</p>
+<h2 id="etx"><a class="anchor" href="#etx" aria-hidden="true">#</a>ETX routing</h2>
+<p><strong>ETX</strong> (expected transmission count) of a link = 1 / (d_f · d_r), where d_f and d_r are the forward and reverse delivery ratios (De Couto et al., MobiCom 2003). The path metric is the sum over links. Minimum-hop routing picks long, marginal links; ETX picks routes that need fewer transmissions overall, and on their 802.11b testbed gave up to twice the throughput of minimum-hop routing.</p>
+<p><strong>In C-DAWN.</strong> Link ETX = 1 / (1 − PER) for a reference packet, from each radio's own estimate of link BER; Dijkstra from the GCS every tick; per-hop retries.</p>
+<h2 id="dtn"><a class="anchor" href="#dtn" aria-hidden="true">#</a>Delay-tolerant networking</h2>
+<p><strong>Idea.</strong> When an end-to-end path may not exist at any moment, nodes <strong>store</strong> messages, <strong>carry</strong> them while moving, and <strong>forward</strong> them when a contact appears. Fall's DTN architecture (SIGCOMM 2003) defines bundles and custody transfer; <strong>message ferries</strong> (Zhao, Ammar &amp; Zegura, MobiHoc 2004) are nodes that move specifically to carry data.</p>
+<p><strong>In C-DAWN.</strong> A packet out of retries waits at the furthest node it reached; a spare out of range is a data mule that brings its find home. This is why 8 of 55 finds arrived late (86 to 579 s) but none was lost.</p>
+<h2 id="graphs"><a class="anchor" href="#graphs" aria-hidden="true">#</a>Graphs and connectivity</h2>
+<ul><li><strong>Communication graph:</strong> a node per drone and the GCS; an edge when two are within R_COMM (a <strong>disc graph</strong>).</li><li><strong>Connected:</strong> a path exists from every node to the GCS. Our "line drone has a route" is connectivity to the GCS for the line's nodes.</li><li><strong>Algebraic connectivity:</strong> the second-smallest eigenvalue λ₂ of the graph Laplacian L = D − A; λ₂ > 0 exactly when the graph is connected, and larger means better connected. Zavlanos, Egerstedt &amp; Pappas (Proc. IEEE 2011) review controllers that keep λ₂ positive.</li><li><strong>Cut vertex:</strong> a node whose removal disconnects the graph. In a line every interior node is one, and the gate relay is the worst: that is why losing it cut every route (uavsim flight (c)–(e), recovered in 82.2 s).</li></ul>
+<details class="qa" id="qb-line"><summary>A line is the least robust graph there is. Why choose it?</summary><div class="ans"><p>Because it spends the fewest drones on reach: 11 drones span about a kilometre at 95 m spacing, and every one of them searches. A meshier formation would cover less ground per drone and still needs drones in range of the GCS. We make the line robust in time instead of in topology: a lost node's position is refilled by a bridge, and store-and-forward covers the gap. The measured cost: routes back in 82.2 s (gate) and 266.6 s (mid-line) in uavsim.</p></div></details>
+<h2 id="coverage"><a class="anchor" href="#coverage" aria-hidden="true">#</a>Coverage path planning</h2>
+<ul><li><strong>Boustrophedon (lawnmower):</strong> sweep parallel lanes one footprint apart; complete coverage of a convex area; the classic baseline (Galceran &amp; Carreras's survey, 2013).</li><li><strong>Cell decomposition:</strong> split a complex area into cells, cover each with lanes.</li><li><strong>Multi-UAV:</strong> partition the area among drones, each sweeping its share (Cabreira et al.'s survey, 2019).</li><li><strong>Dynamic targets:</strong> our sites <em>appear</em> over 30 minutes, so one complete pass is not enough: area must be revisited. The rotating line revisits by turning; spares search what the line never reaches.</li></ul>
+<h2 id="avoidance"><a class="anchor" href="#avoidance" aria-hidden="true">#</a>Collision avoidance</h2>
+<ul><li><strong>Velocity obstacle (VO):</strong> the set of own velocities that would lead to a collision within a time horizon, given the other's velocity. Choose a velocity outside it.</li><li><strong>Reciprocal velocity obstacles (RVO) and ORCA:</strong> both agents take half the responsibility, which removes oscillations; ORCA turns this into a small linear program per agent (van den Berg et al., 2011).</li><li><strong>Control barrier functions:</strong> keep a safety function h(x) ≥ 0 by solving a quadratic program that minimally modifies a nominal controller (Wang, Ames &amp; Egerstedt, IEEE T-RO 2017).</li><li><strong>Separation by structure:</strong> assign layers, slots and time so that conflicts do not arise (air traffic control's approach).</li></ul>
+<p><strong>In C-DAWN.</strong> Separation by structure first (slots, layers, one apron move at a time), and a sampled reciprocal velocity-obstacle filter with a 6 s closest-approach horizon and 25 m protection radius as the last line. The planned margin, not the filter, explains why the closest pair stayed between 24.75 and 25.05 m across six uavsim flights.</p>
+<h2 id="battery"><a class="anchor" href="#battery" aria-hidden="true">#</a>Battery endurance</h2>
+<p>A multirotor's endurance falls with weight (hover power grows faster than linearly with mass) and with speed beyond its best-endurance speed. Zeng, Xu &amp; Zhang (IEEE TWC 2019) give a widely used rotary-wing power model: blade-profile, induced and parasite terms as a function of speed. For C-DAWN, T_MAX is a given parameter; the designer turns it into slots and a period.</p>
+<nav class="pn" aria-label="Previous and next chapter"><a class="prev" rel="prev" href="hardware.html"><span>Previous</span>5. From simulation to hardware</a><a class="next" rel="next" href="prior-art.html"><span>Next</span>7. Literature review in depth</a></nav>
+<p class="keys">Keys: <kbd>/</kbd> search · <kbd>[</kbd> previous chapter · <kbd>]</kbd> next chapter · <kbd>t</kbd> top</p>
+</main>
+<aside class="toc" aria-label="On this page"><p class="otitle">On this page</p><ul><li class="l2"><a href="#mavlink">MAVLink</a></li><li class="l2"><a href="#modes">ArduPilot flight modes</a></li><li class="l2"><a href="#ros2">ROS 2</a></li><li class="l2"><a href="#sitl">Gazebo and SITL</a></li><li class="l2"><a href="#aruco">ArUco markers</a></li><li class="l2"><a href="#radio">Radio basics</a></li><li class="l2"><a href="#etx">ETX routing</a></li><li class="l2"><a href="#dtn">Delay-tolerant networking</a></li><li class="l2"><a href="#graphs">Graphs and connectivity</a></li><li class="l2"><a href="#coverage">Coverage path planning</a></li><li class="l2"><a href="#avoidance">Collision avoidance</a></li><li class="l2"><a href="#battery">Battery endurance</a></li></ul></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/book.js"></script>
+</body>
+</html>

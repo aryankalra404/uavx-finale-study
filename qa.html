@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9. Professors&#x27; Q&amp;A bank · C-DAWN finale study book</title>
+<link rel="stylesheet" href="assets/book.css">
+<script>try{var t=localStorage.getItem('book-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body data-page="qa">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <button class="menu" type="button" aria-controls="side" aria-expanded="false">Contents</button>
+  <a class="brand" href="index.html">C-DAWN · Finale study book</a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the book  ( / )" autocomplete="off" aria-label="Search the book">
+    <div id="results" class="results" hidden></div>
+  </div>
+  <button class="theme" type="button" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="wrap">
+<nav class="side" id="side" aria-label="Book contents">
+<p class="part">Start here</p><ul>
+<li><a href="index.html">How to use this book</a>
+</li>
+</ul>
+<p class="part">The talk</p><ul>
+<li><a href="pitch.html">1. The pitch, slide by slide</a>
+</li>
+<li><a href="numbers.html">2. Every number explained</a>
+</li>
+<li><a href="cheatsheet.html">3. Numbers cheat-sheet</a>
+</li>
+</ul>
+<p class="part">The system</p><ul>
+<li><a href="system.html">4. System deep dive</a>
+</li>
+<li><a href="hardware.html">5. From simulation to hardware</a>
+</li>
+</ul>
+<p class="part">Background</p><ul>
+<li><a href="background.html">6. Background a judge assumes</a>
+</li>
+<li><a href="prior-art.html">7. Literature review in depth</a>
+</li>
+<li><a href="regulation.html">8. Regulation and safety in India</a>
+</li>
+</ul>
+<p class="part">Defending it</p><ul>
+<li><a href="qa.html" class="on" aria-current="page">9. Professors&#x27; Q&amp;A bank</a>
+<ul class="sub"><li><a href="#fair">Fairness and honesty</a></li><li><a href="#results">The results</a></li><li><a href="#safety">Safety</a></li><li><a href="#design">Design choices</a></li><li><a href="#evidence">Evidence and statistics</a></li><li><a href="#hw">Hardware and regulation</a></li><li><a href="#unknown">If you don&#x27;t know</a></li></ul>
+</li>
+<li><a href="limits.html">10. Limitations and future work</a>
+</li>
+<li><a href="glossary.html">11. Glossary</a>
+</li>
+</ul>
+<p class="part">Archive</p><ul><li><a href="course.html">Original 7-day course, flashcards, animated diagrams</a></li></ul>
+</nav>
+<main id="main">
+<p class="crumb">Defending it</p>
+<h1>9. Professors' Q&amp;A bank</h1>
+<p class="lead">The questions most likely in the 10-minute viva, hostile ones included. Each answer is written to be <b>spoken in 20–40 seconds</b>; the evidence line underneath is what to point at if they push. Click a question to open it (or use "Open all"). Every number names its simulator.</p>
+<div class="box note"><p class="lbl">How to answer</p><ol><li><strong>Answer first, in one sentence.</strong> Then the number. Then stop.</li><li><strong>Concede what is true.</strong> "Yes, that is a limitation; here is how often, and why." Judges reward honesty more than spin.</li><li><strong>Never guess.</strong> "I don't have that number here; it is in the flight's log and I can show it" is a good answer.</li><li><strong>Point at slide 19</strong> (left up during Q&amp;A) when a question touches a criterion.</li></ol></div>
+<h2 id="fair"><a class="anchor" href="#fair" aria-hidden="true">#</a>Fairness and honesty</h2>
+<details class="qa" id="q-hardcode"><summary>Is any of this hard-coded to the scenario?</summary><div class="ans"><p>No. Every world value (forest size, GCS position, pads, R_COMM, R_SAFE, T_MAX, fleet) is read at run time from the organisers' manifest and <code>params.yaml</code>, and a test fails the build if a world value is typed into the code. The proof is flight (b): we changed the .yaml, ran the same code, and the designer re-sized the line by itself (9 slots at T_MAX 15, 14 at R_COMM 50).</p>
+<p><em>Evidence:</em> the no-hardcoding audit in the test suite; <a href="pitch.html#s21">Backup slide 21</a>.</p></div></details>
+<details class="qa" id="q-fair"><summary>Do the drones read the simulator's ground truth? Is that cheating?</summary><div class="ans"><p>No. A drone knows only its own camera, its own telemetry, the radio and the manifest. A test audit fails if any autonomy, comms or backend code imports the twin's ground truth or reads the organisers' ground-truth files, world, scene or pose topics. Ground truth is read only afterwards, by the scoring scripts, to check our reports.</p>
+<p><em>Evidence:</em> the fair-play audit (S17 in our source-of-truth list); 817 tests passed at hand-in.</p></div></details>
+<details class="qa" id="q-radio"><summary>You wrote the radio model yourselves. Couldn't it be too kind?</summary><div class="ans"><p>It is deliberately strict: no link at all beyond R_COMM, standard log-distance path loss, BPSK bit errors, and the evaluators' bit-error and packet-loss settings on top. There is no side channel: every packet between our processes goes through it. It is an assumption, stated on slide 3, with every value in one scenario file. If you want it harsher, the 20 % loss in flight (c)–(e) is that test: 29 of 29 reports still arrived (uavsim).</p>
+<p><em>Evidence:</em> <a href="system.html#radio">System: radio model</a>.</p></div></details>
+<details class="qa" id="q-version"><summary>Which code version did you fly? Is it what you submitted?</summary><div class="ans"><p>All finale flights ran <code>c68721a</code>, tag <code>stage2-submission</code>. It differs from the commit named in our Stage 2 report, <code>9a820cc</code>, only in documents and three demo-video scripts that are never flown: no change under <code>cdawn/</code>, <code>scenarios/</code>, <code>scripts/</code> or the requirements.</p>
+<p><em>Evidence:</em> <code>git diff --stat 9a820cc c68721a</code>.</p></div></details>
+<details class="qa" id="q-layout"><summary>Why did you use a second site layout? Did you pick an easy one?</summary><div class="ans"><p>Every flight with the judged settings on the hand-in layout misses marker 2, because it appears right behind the sweep. To show the design isn't tuned to one layout, we drew five fresh seeds and committed them before looking at any, flew each in the twin, and picked one. To be fully honest: we chose the selection measure after those twin runs. All five seeds' results are published. And on that second layout we also had our one false report, which we show.</p>
+<p><em>Evidence:</em> <code>eval_results/finale_seed_pick_20261210/README.md</code>; commit <code>235a100d</code>.</p></div></details>
+<details class="qa" id="q-video"><summary>Are the videos edited?</summary><div class="ans"><p>No cuts. We keep every Nth frame at one constant rate, so a video is the simulation sped up evenly; the sim clock is on screen and the speed under each video (for example ×37.7 for flight (a): every 34th frame). The organisers' guidelines ask for exactly that.</p></div></details>
+<h2 id="results"><a class="anchor" href="#results" aria-hidden="true">#</a>The results</h2>
+<details class="qa" id="q-nine"><summary>Why only 9 of 10 in the Stage 2 scenario?</summary><div class="ans"><p>Marker 2 appeared at 29.5 minutes in the south-west corner, just after the line had swept that corner, and no camera saw it before the end. It is a coverage-timing miss, not a lost report: nothing was dropped on the radio. The T_MAX 15 and R_COMM 50 flights on the same layout, whose lines run on different timing, both found it. The mitigation is spares that also search behind the line; it is not in the submitted code.</p>
+<p><em>Evidence:</em> uavsim <code>fin_a_b100</code>; <a href="limits.html#behind">Limitations</a>.</p></div></details>
+<details class="qa" id="q-tmax15"><summary>Why did T_MAX 15 find 10 of 10 when the judged setting found 9?</summary><div class="ans"><p>Timing on this layout, not a better design. The shorter line sweeps on different timing and reached marker 2 at 2079.0 s (uavsim). I wouldn't claim a shorter battery is better: it covers 51 % of the forest under the line against 69 %.</p></div></details>
+<details class="qa" id="q-rcomm50"><summary>Why only 8 of 10 at R_COMM 50?</summary><div class="ans"><p>Coverage. Half the range means 47.5 m hops; the 14-slot line covers half the forest. Markers 6 and 7 were never under a camera: from the organisers' pose log, the closest pass at search height was 72.5 m and 31.6 m, and the camera reaches 31.1 m either side (uavsim). Nothing was lost on the radio, the line had zero downtime, and every safety limit held. In the twin the same case found 10 of 10, so the misses depend on paths, not on a failure.</p></div></details>
+<details class="qa" id="q-detect"><summary>You report "detected in 0.2 seconds". How is that possible?</summary><div class="ans"><p>I should be precise. In these flights the drones were switched off through our evaluators' panel, so our GCS, which issued the command, declared the loss at once; 0.2 s is the drone's silence when it was declared. An unannounced failure, a dead radio or a crash, is detected from silence: at least the 5 s heartbeat timeout, longer when links are lossy, and only where a route to the drone should exist so an out-of-range searcher never raises a false alarm. The recovery after detection is the same in both cases: turns handed to a spare, bridge ordered.</p>
+<p><em>Evidence:</em> <code>gcs.py</code> <code>switch_off</code> and <code>_chain_says_lost</code>; <a href="system.html#loss">System: loss detection</a>.</p></div></details>
+<details class="qa" id="q-82"><summary>82 seconds to recover from losing the gate is slow.</summary><div class="ans"><p>It is the time for a spare to take off from the apron under the one-move-at-a-time rule and fly to the gate slot one separation above the line: ordered 11.9 s after the loss, launched about 35 s after it, every line drone routed at 82.2 s (uavsim). During it no report was lost: finds wait on board. Launching the bridge and the replacement together would cut it, as would holding one spare airborne near the gate; neither is in the submitted code.</p></div></details>
+<details class="qa" id="q-emergency"><summary>The emergency response took 298 seconds. Why?</summary><div class="ans"><p>We send a spare only when its checked route (separation, battery, landing place, geofence) arrives before the line would. At the mark the line was due in 350.5 s and couldn't turn early safely; the first spare route that beat the line was found 203.5 s after the mark; that drone was within 20 m at 298.1 s (uavsim). We traded speed for never crossing a hard limit. A spare held airborne near the gate is the fix.</p></div></details>
+<details class="qa" id="q-reports"><summary>30 reports for 9 sites? And 23 of 24 isn't 100 %.</summary><div class="ans"><p>"Reports" counts report packets, not sites. A find is re-sent every 10 s until the GCS acknowledges it with the image, and the same site may be seen by two drones. In every flight, every site we reported reached the GCS; the few undelivered packets are duplicates or re-sends.</p></div></details>
+<details class="qa" id="q-conn"><summary>Your connectivity is 80.9 %, but you say zero downtime.</summary><div class="ans"><p>Two measures. Zero is search-line downtime: line drones on station without a route, 23,491 checks in flight (a), all routed. 80.9 % counts every airborne drone, including spares sent out of range on purpose to search and drones flying home (uavsim). The line is built to be always linked; the spares are built to carry finds home.</p></div></details>
+<details class="qa" id="q-false"><summary>What about the false report on the second layout?</summary><div class="ans"><p>One in six flights, and the first in 19 uavsim flights: the decoder read a 6.1-pixel speck as marker 7 at 418.3 s, and the GCS then dropped the real marker 7 as a duplicate. Real decodes measured 9.3 to 23.8 pixels. The fix, rejecting decodes smaller than the smallest real marker, is known; we didn't fly it because you judge the submitted code.</p></div></details>
+<details class="qa" id="q-late"><summary>Eight finds arrived minutes late. Doesn't that break the 10-second rule?</summary><div class="ans"><p>For those eight, yes: 8 of 55, 86 to 579 s late (uavsim). They were found by spares searching outside radio range, the 31 % of the forest the line never covers. We chose to search there rather than leave it unsearched; the images were carried home, so nothing was lost. Finds under the line met the 10 s limit.</p></div></details>
+<h2 id="safety"><a class="anchor" href="#safety" aria-hidden="true">#</a>Safety</h2>
+<details class="qa" id="q-rsafe15"><summary>Have you ever broken separation in uavsim?</summary><div class="ans"><p>Yes, twice before the hand-in, both reported in our Stage 2 report. Flight B: a runner fault on older code made our runner cut off 11 autopilots; 1.04 m, no contact; fixed and re-flown at 23.14 m. Q4, at R_SAFE 15 on older code: two returning drones met at the apron entry, 12.79 m; fixed, shown in the twin at 20.02 m, but not re-flown in uavsim. On the submitted code, all six finale flights: zero samples below R_SAFE, closest 24.75 m. In the twin, R_SAFE 15 on the submitted code kept 20.01 m over 5 seeds.</p>
+<p><em>Evidence:</em> Stage 2 report §8; twin sweep <code>rsafe15</code>. (If an R_SAFE 15 uavsim finale flight has landed by the day, use its numbers instead.)</p></div></details>
+<details class="qa" id="q-25"><summary>Why is your closest pair always about 25 m?</summary><div class="ans"><p>Because separation is planned, not reacted to: slots and layers keep R_SAFE plus a 5 m buffer, 25 m, checked before take-off. The closest pairs happen over the apron with one drone on the return layer and one climbing (uavsim flight (a): drones 1 and 13 at 542 s, about 45 m and 20 m up).</p></div></details>
+<details class="qa" id="q-filter"><summary>What happens if two drones are about to collide anyway?</summary><div class="ans"><p>Every setpoint passes our filter, and the backend accepts nothing else. It predicts the closest approach to every neighbour it hears over the next 6 s; if any would come inside 25 m, it picks a velocity from 16 headings × 4 speeds plus climb, hold or descent that avoids all of them, each drone taking half the avoidance, like ORCA. In flight (a) it acted 251 times, mostly over the apron (uavsim).</p></div></details>
+<details class="qa" id="q-rtl"><summary>Why do you refuse RTL? Isn't that a safety feature?</summary><div class="ans"><p>RTL flies straight home at its own height, ignoring our altitude layers and the one-at-a-time apron, so it could cross the line or a lander. In uavsim "home" is the forest centre. Our drones always fly a planned route home on the return layer and land on their own pad; every sortie fits T_MAX by construction, so a battery-driven RTL is never needed.</p></div></details>
+<h2 id="design"><a class="anchor" href="#design" aria-hidden="true">#</a>Design choices</h2>
+<details class="qa" id="q-cbba"><summary>Why not CBBA or an auction for roles?</summary><div class="ans"><p>Auctions need consensus messages, and the radio is what the evaluators attack. Our routine assignment, who enters the line next, is a roster every drone computes from the manifest with no message, so it kept running through the 90 s GCS outage, with a hand-over during it (uavsim). We assign only rare events on demand, centrally: a lost drone's turns, bridges, emergencies.</p></div></details>
+<details class="qa" id="q-line"><summary>A line is fragile: one loss cuts everyone behind it.</summary><div class="ans"><p>True in topology, and we measured it: losing the gate cut every route. We made it robust in time instead: the loss is detected, a bridge refills the gap, and finds wait on board meanwhile. Result: routes back in 82.2 s and 266.6 s, no report lost (uavsim). A meshier shape would spend more drones on reach and cover less.</p></div></details>
+<details class="qa" id="q-central"><summary>Is it centralised? What if the GCS dies?</summary><div class="ans"><p>Planned centrally, flown independently. If the GCS goes silent, the line keeps rotating on its clock and finds wait on board; we flew a 90 s GCS outage with a hand-over during it (uavsim). Without the GCS nothing new can be planned (no bridges, no emergencies) until it returns.</p></div></details>
+<details class="qa" id="q-scale"><summary>How does it scale to 50 or 100 drones, or a bigger area?</summary><div class="ans"><p>The designer sizes the line from R_COMM, T_MAX and the area; more drones give more spares or a second line. A bigger area needs a longer line: hops grow linearly, and in our model a report takes milliseconds per hop, so latency is not the limit; the limit is that a line of 95 m hops reaching further needs more drones in rotation. In the twin we flew fleets of 16 and 20 instead of 24 with no hard-constraint event. We have not flown more than 24 drones, and I wouldn't claim numbers beyond that.</p></div></details>
+<details class="qa" id="q-infeasible"><summary>What if R_COMM is so small no line fits?</summary><div class="ans"><p>The designer tries R_COMM in 5 m steps up to the 100 m ceiling, the nearest feasible range, or refuses to start and says why. It never flies a line that fails its separation or battery checks.</p></div></details>
+<details class="qa" id="q-time"><summary>How do drones agree on time without messages?</summary><div class="ans"><p>Every drone reads GPS time from its own autopilot, and the step times are a function of the parameters and manifest everyone holds. On hardware, flight-controller and companion clocks would be synchronised and the offset measured on the bench; a few hundred milliseconds moves a slot by a few metres, inside the 5 m buffer. See <a href="hardware.html#time">Hardware: time</a>.</p></div></details>
+<h2 id="evidence"><a class="anchor" href="#evidence" aria-hidden="true">#</a>Evidence and statistics</h2>
+<details class="qa" id="q-stats"><summary>Six flights is not statistics. How confident are you?</summary><div class="ans"><p>Agreed: one uavsim flight per case, because each 1 km flight takes about 10 hours to simulate. The repetitions come from our twin, the same GCS, agent, planner and radio code on modelled aircraft: 80 flights for Stage 2 and 75 more for the finale over 15 cases, none with a hard-constraint event. From 80 event-free flights, the 95 % upper bound on the rate of such an event is 3.7 % per flight. And the two simulators agree where compared: 7 of 11 quantities equal or within 5 s.</p>
+<p><em>Evidence:</em> <a href="numbers.html#twin">Numbers: twin</a>.</p></div></details>
+<details class="qa" id="q-twin"><summary>What is the twin, and why should we trust it?</summary><div class="ans"><p>The same autonomy code flying kinematic aircraft instead of ArduPilot SITL, with modelled detection instead of rendered frames. It runs a mission in minutes instead of hours, so we use it for many seeds and for screening changes; uavsim proves what depends on the aircraft: separation, flight times, landing and detection in rendered frames. We always say which one a number comes from.</p></div></details>
+<details class="qa" id="q-reproduce"><summary>Can you show us the logs or re-run it?</summary><div class="ans"><p>Yes. Every flight's archive is on this laptop (backup slide 20). The bag check recomputes separation, geofence and sortie times from your own pose log in about a minute: <code>python tools/uavsim_bag_check.py &lt;archive&gt; --r-safe 20 --t-max-s 1200</code>. A twin re-run takes minutes; a 300 s uavsim flight takes about 65 minutes of compute.</p></div></details>
+<h2 id="hw"><a class="anchor" href="#hw" aria-hidden="true">#</a>Hardware and regulation</h2>
+<details class="qa" id="q-hardware"><summary>How would this work on real drones?</summary><div class="ans"><p>Only the backend changes: the autonomy already speaks MAVLink to ArduPilot in GUIDED mode and reads camera frames over ROS 2. Each drone gets a companion computer on a Pixhawk-class controller and a mesh radio. The first job is to measure that radio and set R_COMM from it, then a ladder from bench tests to a full conveyor within line of sight. See <a href="hardware.html">Hardware</a>.</p></div></details>
+<details class="qa" id="q-realradio"><summary>Real radios aren't discs. What changes?</summary><div class="ans"><p>Range becomes uneven with terrain and antennas, so R_COMM must be measured and set with margin; the designer already starts at 0.8 × R_COMM. ETX routing and per-link error estimates adapt to worse links, and store-and-forward covers gaps. What we cannot claim is how a real radio behaves until we measure one.</p></div></details>
+<details class="qa" id="q-dgca"><summary>Is this legal in India? What about BVLOS?</summary><div class="ans"><p>Within visual line of sight, in a green zone, with registered drones and certified pilots, the ladder up to the full conveyor can be flown under the Drone Rules 2021. The full mission is beyond visual line of sight, which needs specific permission; the Ministry granted experimental BVLOS exemptions to 20 consortia in 2021, and DGCA is preparing a framework. We would apply through Digital Sky. See <a href="regulation.html">Regulation</a>.</p></div></details>
+<details class="qa" id="q-compute"><summary>Raspberry Pi or Jetson?</summary><div class="ans"><p>For ArUco detection, a Raspberry Pi 5 class computer: it is classical image processing, and the Pi is lighter and draws less power, which matters because every watt comes out of T_MAX. A Jetson pays off only with a learned detector, which the task doesn't need. The open job is to measure the frame rate on the board.</p></div></details>
+<h2 id="unknown"><a class="anchor" href="#unknown" aria-hidden="true">#</a>If you don't know</h2>
+<details class="qa" id="q-unknown"><summary>A question you can't answer</summary><div class="ans"><p>"I don't have that number with me; it is in [the flight's README / the log], and I can show it after the session." Or: "We haven't tested that; here's how we would." Never invent a number.</p></div></details>
+<nav class="pn" aria-label="Previous and next chapter"><a class="prev" rel="prev" href="regulation.html"><span>Previous</span>8. Regulation and safety in India</a><a class="next" rel="next" href="limits.html"><span>Next</span>10. Limitations and future work</a></nav>
+<p class="keys">Keys: <kbd>/</kbd> search · <kbd>[</kbd> previous chapter · <kbd>]</kbd> next chapter · <kbd>t</kbd> top</p>
+</main>
+<aside class="toc" aria-label="On this page"><p class="otitle">On this page</p><ul><li class="l2"><a href="#fair">Fairness and honesty</a></li><li class="l2"><a href="#results">The results</a></li><li class="l2"><a href="#safety">Safety</a></li><li class="l2"><a href="#design">Design choices</a></li><li class="l2"><a href="#evidence">Evidence and statistics</a></li><li class="l2"><a href="#hw">Hardware and regulation</a></li><li class="l2"><a href="#unknown">If you don&#x27;t know</a></li></ul></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/book.js"></script>
+</body>
+</html>
