@@ -28,6 +28,8 @@
 </li>
 <li><a href="plan.html">Study plan, 14–17 Dec</a>
 </li>
+<li><a href="lastlook.html">Last look before the pitch</a>
+</li>
 <li><a href="basics.html" class="on" aria-current="page">0. Drones from zero</a>
 <ul class="sub"><li><a href="#fly">How a quadcopter flies</a></li><li><a href="#parts">The parts and what each does</a></li><li><a href="#layers">Who does what: flight controller or our code</a></li><li><a href="#guided">GUIDED mode, and why RTL is refused</a></li><li><a href="#sim">How uavsim stands in for a real drone</a></li><li><a href="#q">Questions a judge may ask here</a></li></ul>
 </li>
@@ -92,7 +94,7 @@
 <details class="qa" id="qb-ekf"><summary>What is the EKF?</summary><div class="ans"><p>The extended Kalman filter on the flight controller. It fuses IMU, GPS, compass and barometer into one estimate of position, velocity and attitude. ArduPilot uses EKF3. If the estimate degrades, ArduPilot's EKF failsafe acts on its own.</p></div></details>
 <details class="qa" id="qb-guided"><summary>Why GUIDED and not an AUTO waypoint mission?</summary><div class="ans"><p>Our targets change continuously: the line turns on a clock, slots shift at each hand-over, and the safety filter adjusts every target. GUIDED takes streamed targets; AUTO flies a fixed uploaded list.</p></div></details>
 <details class="qa" id="qb-rtl"><summary>Why did you forbid RTL?</summary><div class="ans"><p>In uavsim, "home" is the forest centre, so RTL would fly a drone through the line. Our code refuses the mode. On hardware we would set home at the apron or make the failsafe action Land.</p></div></details>
-<nav class="pn" aria-label="Previous and next chapter"><a class="prev" rel="prev" href="plan.html"><span>Previous</span>Study plan, 14–17 Dec</a><a class="next" rel="next" href="pitch.html"><span>Next</span>1. The pitch, slide by slide</a></nav>
+<nav class="pn" aria-label="Previous and next chapter"><a class="prev" rel="prev" href="lastlook.html"><span>Previous</span>Last look before the pitch</a><a class="next" rel="next" href="pitch.html"><span>Next</span>1. The pitch, slide by slide</a></nav>
 <p class="keys">Keys: <kbd>/</kbd> search · <kbd>[</kbd> previous chapter · <kbd>]</kbd> next chapter · <kbd>t</kbd> top</p>
 </main>
 <aside class="toc" aria-label="On this page"><p class="otitle">On this page</p><ul><li class="l2"><a href="#fly">How a quadcopter flies</a></li><li class="l2"><a href="#parts">The parts and what each does</a></li><li class="l2"><a href="#layers">Who does what: flight controller or our code</a></li><li class="l2"><a href="#guided">GUIDED mode, and why RTL is refused</a></li><li class="l2"><a href="#sim">How uavsim stands in for a real drone</a></li><li class="l2"><a href="#q">Questions a judge may ask here</a></li></ul></aside>

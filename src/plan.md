@@ -61,7 +61,7 @@ The marked Q&amp;A questions from Day 2 all answered cleanly. The mock talk on t
 
 ## Thursday 17 December, morning {#day4}
 
-No new material. Read the cheat-sheet once, say the pitch aloud once, and read [Limitations](limits.html) and the [fairness questions](qa.html#fair). Sleep matters more than one more chapter.
+No new material. Read the [last look](lastlook.html) and the cheat-sheet once, say the pitch aloud once, and read [Limitations](limits.html) and the [fairness questions](qa.html#fair). Sleep matters more than one more chapter.
 
 ## How to answer a question {#answer}
 

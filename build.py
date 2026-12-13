@@ -35,6 +35,7 @@ SRC = ROOT / "src"
 BOOK = [  # (part, file stem, short title for the sidebar)
     ("Start here", "index", "How to use this book"),
     ("Start here", "plan", "Study plan, 14–17 Dec"),
+    ("Start here", "lastlook", "Last look before the pitch"),
     ("Start here", "basics", "0. Drones from zero"),
     ("The talk", "pitch", "1. The pitch, slide by slide"),
     ("The talk", "numbers", "2. Every number explained"),

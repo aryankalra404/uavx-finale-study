@@ -155,7 +155,7 @@ Every gram and watt added comes out of endurance, and endurance sets T_MAX, whic
 | Camera | fixed down-facing camera | stabilised gimbal |
 | Batteries | manual swaps | automatic swap station |
 
-We have not priced or weighed a full build. If asked, say so, and say what decides it: the measured radio range and the measured endurance with the payload.
+We have not built, weighed or priced a full drone. If asked, say so, and say what decides it: the measured radio range and the measured endurance with the payload. A rough list-price estimate per drone, part by part (about ₹2.3–3 lakh, half of it the mesh radio), is in the [Last look](lastlook.html#parts).
 
 ## Questions to expect {#q}
 

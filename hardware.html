@@ -28,6 +28,8 @@
 </li>
 <li><a href="plan.html">Study plan, 14–17 Dec</a>
 </li>
+<li><a href="lastlook.html">Last look before the pitch</a>
+</li>
 <li><a href="basics.html">0. Drones from zero</a>
 </li>
 </ul>
@@ -120,7 +122,7 @@
 <h2 id="budget"><a class="anchor" href="#budget" aria-hidden="true">#</a>Weight, power and cost</h2>
 <p>Every gram and watt added comes out of endurance, and endurance sets T_MAX, which the designer turns into fewer slots and a smaller covered share (compare 69 % at T_MAX 20 with 51 % at T_MAX 15 in uavsim). Rough ordering, cheapest and lightest first:</p>
 <div class="tbl"><table><thead><tr><th>Choice</th><th>Lighter / cheaper</th><th>Heavier / costlier</th></tr></thead><tbody><tr><td>Compute</td><td>Raspberry Pi 5 ($80, ≤ 27 W supply)</td><td>Jetson Orin Nano ($249 dev kit, 7–25 W)</td></tr><tr><td>Radio</td><td>Wi-Fi mesh on commodity cards</td><td>dedicated mesh radio (48 g and up, vendor)</td></tr><tr><td>Camera</td><td>fixed down-facing camera</td><td>stabilised gimbal</td></tr><tr><td>Batteries</td><td>manual swaps</td><td>automatic swap station</td></tr></tbody></table></div>
-<p>We have not priced or weighed a full build. If asked, say so, and say what decides it: the measured radio range and the measured endurance with the payload.</p>
+<p>We have not built, weighed or priced a full drone. If asked, say so, and say what decides it: the measured radio range and the measured endurance with the payload. A rough list-price estimate per drone, part by part (about ₹2.3–3 lakh, half of it the mesh radio), is in the <a href="lastlook.html#parts">Last look</a>.</p>
 <h2 id="q"><a class="anchor" href="#q" aria-hidden="true">#</a>Questions to expect</h2>
 <details class="qa" id="qh-first"><summary>What breaks first on real hardware?</summary><div class="ans"><p>The radio. Real links fade and vary with terrain and antennas, so R_COMM must be measured, not assumed; that is stage 2 of the ladder. Next: GPS and wind error against the 25 m planning separation, and the detector on real plates in real light.</p></div></details>
 <details class="qa" id="qh-why"><summary>Why not test with real drones before the finale?</summary><div class="ans"><p>The competition is judged in uavsim, and flying a swarm needs drones, a test site and, beyond line of sight, DGCA authorisation. We used our time to make every simulated result reproducible from the submitted code. The ladder on slide 17 is what we would do next.</p></div></details>
