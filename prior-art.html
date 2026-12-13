@@ -26,6 +26,10 @@
 <p class="part">Start here</p><ul>
 <li><a href="index.html">How to use this book</a>
 </li>
+<li><a href="plan.html">Study plan, 14–17 Dec</a>
+</li>
+<li><a href="basics.html">0. Drones from zero</a>
+</li>
 </ul>
 <p class="part">The talk</p><ul>
 <li><a href="pitch.html">1. The pitch, slide by slide</a>
@@ -64,6 +68,7 @@
 <p class="crumb">Background</p>
 <h1>7. Literature review in depth</h1>
 <p class="lead">Every work on slide 4, what it actually does, what C-DAWN takes from it, and how C-DAWN differs; then closely related work a judge may raise. Every reference was checked against the publisher or an indexed record; where a detail could not be confirmed, this page says so. Describe papers only as far as this page does: do not add results from memory.</p>
+<div class="box note"><p class="lbl">In plain words</p><p>Every part of C-DAWN has a known ancestor: coverage planning, relay chains, recharging rotations, store-and-forward delivery, collision avoidance. What is new is the integration: one turning line whose drones search and relay at once, rotated for batteries by a clock that needs no message, with separation planned into the formation. Know the ancestors by name and idea, and never claim a single component as new.</p></div>
 <figure class="slide"><img src="img/slides/s04.jpg" alt="Slide 4: literature review" loading="lazy"><figcaption>Slide 4. Six areas, the closest prior work, and the difference.</figcaption></figure>
 <h2 id="new"><a class="anchor" href="#new" aria-hidden="true">#</a>What is new, in one paragraph</h2>
 <p>No single component is new. Coverage planning, relay placement, persistent coverage with recharging, task allocation, delay-tolerant delivery, ETX routing and reciprocal collision avoidance all exist. In a swarm they conflict: relays run out of battery, searchers fly out of range, auctions need the radio under attack, and reactive avoidance fights the formation. C-DAWN's contribution is to <strong>make them one structure</strong> under the problem's two limits (10 s reporting, 20 min endurance): a rotating line that is at once the search pattern, the relay chain and the separation plan, rotated through battery cycles by a clock every drone computes without a message. It is implemented and measured: in our <strong>twin</strong> (seeds 1–5), against our own earlier separate-roles design, reports within 10 s rose from 0.2 to 7.4 of 10 and separation breaches fell from 4.2 to 0 per flight; in <strong>uavsim</strong>, six finale flights on the submitted code kept zero search-line downtime whenever nothing failed and crossed no safety limit.</p>

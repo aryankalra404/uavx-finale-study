@@ -2,7 +2,13 @@
 
 <p class="lead">How C-DAWN works, part by part, read from the submitted code (<code>c68721a</code>; the <code>cdawn/</code> tree is identical at the repository's head). Each section gives the idea in plain words, then the mechanism, then the file to open if a judge asks to see it. Section numbers match nothing on the slides: use the sidebar or the list on the right.</p>
 
+::: note In plain words
+C-DAWN is planned on the ground and flown on a clock. Before take-off the ground station designs one straight line of drone positions and gives every drone a timetable. In flight each drone works out where it must be from GPS time alone, so the line keeps turning even if messages stop. The ground station steps in only when something changes: a drone is lost, a region becomes urgent, or a parameter is edited.
+:::
+
 ## Architecture and the truth boundary {#architecture}
+
+<figure class="fig"><img src="img/architecture.png" alt="C-DAWN architecture" loading="lazy"><figcaption>The team's architecture figure, from the Stage 2 evidence. Everything inside the blue line sees only its own camera, telemetry, the radio and the manifest.</figcaption></figure>
 
 <figure class="fig"><img src="img/slides/s05.jpg" alt="Architecture slide" loading="lazy"><figcaption>Slide 5: what runs where.</figcaption></figure>
 
@@ -39,6 +45,10 @@ Nothing about the line is hand-tuned: change the .yaml and the designer re-sizes
 :::
 
 ## Clock-slot rotation {#rotation}
+
+<a class="watch" href="course.html#conveyor"><b>Watch</b> The conveyor animation: the line turning and stepping, drawn from the code's rules (opens the original course).</a>
+
+<figure class="fig"><img src="img/q3h_line.png" alt="Line positions at four moments of flight q3h" loading="lazy"><figcaption>The line's real positions at four moments of uavsim flight q3h, from its own log. Stage 2 evidence (2 December), before the finale flights.</figcaption></figure>
 
 <figure class="fig"><img src="img/fig/rotation_schematic.png" alt="Rotation schematic" loading="lazy"><figcaption>One conveyor step: a fresh drone enters the gate, every drone moves out a slot, the tip drone climbs and goes home.</figcaption></figure>
 
@@ -103,6 +113,8 @@ It is the organisers' R_COMM, the range at which their problem says two drones c
 
 ## Store-and-forward {#store-forward}
 
+<a class="watch" href="course.html#mesh"><b>Watch</b> The mesh animation: a find hopping home, and a find waiting on board until a drone comes back into range (opens the original course).</a>
+
 **Idea.** If there is no route, keep the packet and carry it; deliver when a route appears.
 
 - A packet that runs out of retries stays at the furthest node it reached and is retried from there.
@@ -111,6 +123,10 @@ It is the organisers' R_COMM, the range at which their problem says two drones c
 - Cost: finds made out of range arrive late. That is 8 of 55 finds, 86–579 s late (see [Limitations](limits.html#late)).
 
 ## Loss detection {#loss}
+
+<a class="watch" href="course.html#switch-off"><b>Watch</b> The switch-off animation: what the swarm does, stage by stage, when a drone is switched off (opens the original course).</a>
+
+<figure class="fig"><img src="img/q3h_links.png" alt="Disturbances, contact and waiting messages in flight q3h" loading="lazy"><figcaption>uavsim flight q3h: each disturbance marked, the share of drones in contact, and messages waiting to be delivered. Stage 2 evidence (2 December), before the finale flights.</figcaption></figure>
 
 Two paths in `gcs.py`:
 

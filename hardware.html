@@ -26,6 +26,10 @@
 <p class="part">Start here</p><ul>
 <li><a href="index.html">How to use this book</a>
 </li>
+<li><a href="plan.html">Study plan, 14–17 Dec</a>
+</li>
+<li><a href="basics.html">0. Drones from zero</a>
+</li>
 </ul>
 <p class="part">The talk</p><ul>
 <li><a href="pitch.html">1. The pitch, slide by slide</a>
@@ -64,6 +68,7 @@
 <p class="crumb">The system</p>
 <h1>5. From simulation to hardware</h1>
 <p class="lead">What would change, part by part, if C-DAWN flew on real drones, and the order in which it would be tested. <b>The team has flown no hardware.</b> Everything below is a set of options and trade-offs for the judges' question "how would this go to real drones?", not a claim about what was built. Vendor figures are the vendors' own, with the source linked; prices are launch prices and will have moved.</p>
+<div class="box note"><p class="lbl">In plain words</p><p>Nothing in C-DAWN depends on the simulator: only the backend that talks to the drones changes. On a real drone the same code would run on a small companion computer (Raspberry Pi 5 or a Jetson) beside a Pixhawk running ArduPilot, with a mesh radio for the relay links and a downward camera on a gimbal. The shared clock needs only GPS time, which the flight controller already has. The first real job is to measure the radio, because the radio range sets the whole line. We have flown no hardware: say so plainly.</p></div>
 <h2 id="slide"><a class="anchor" href="#slide" aria-hidden="true">#</a>What slide 17 says</h2>
 <figure class="slide"><img src="img/slides/s17.jpg" alt="Slide 17: hardware transition" loading="lazy"><figcaption>Slide 17: the same autonomy stack on a new backend.</figcaption></figure>
 <div class="tbl"><table><thead><tr><th>Part</th><th>In uavsim today</th><th>On real drones</th><th>Remaining work</th></tr></thead><tbody><tr><td>Flight control</td><td>ArduPilot SITL; MAVLink, GUIDED mode</td><td>ArduPilot on a Pixhawk-class controller; MAVLink over serial</td><td>bench test, props off</td></tr><tr><td>Camera</td><td>Gazebo camera; frames over ROS 2</td><td>RGB camera; frames over ROS 2</td><td>check ArUco reads on printed plates</td></tr><tr><td>Radio</td><td>our radio model, capped at 100 m</td><td>a mesh radio</td><td>measure range; set R_COMM from it</td></tr><tr><td>Compute</td><td>one agent per drone</td><td>a companion computer per drone (Raspberry Pi 5 or Jetson-class)</td><td>check frame rate on the board</td></tr><tr><td>Ground</td><td>GCS planner and console</td><td>the same software, on a laptop</td><td>no change required</td></tr></tbody></table></div>

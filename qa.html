@@ -26,6 +26,10 @@
 <p class="part">Start here</p><ul>
 <li><a href="index.html">How to use this book</a>
 </li>
+<li><a href="plan.html">Study plan, 14–17 Dec</a>
+</li>
+<li><a href="basics.html">0. Drones from zero</a>
+</li>
 </ul>
 <p class="part">The talk</p><ul>
 <li><a href="pitch.html">1. The pitch, slide by slide</a>
@@ -64,7 +68,9 @@
 <p class="crumb">Defending it</p>
 <h1>9. Professors' Q&amp;A bank</h1>
 <p class="lead">The questions most likely in the 10-minute viva, hostile ones included. Each answer is written to be <b>spoken in 20–40 seconds</b>; the evidence line underneath is what to point at if they push. Click a question to open it (or use "Open all"). Every number names its simulator.</p>
+<div class="box note"><p class="lbl">In plain words</p><p>Answer first in one sentence, give one number with its simulator, add a limit only if it matters, and stop. Practise with the answers closed: read the question, say your answer aloud, then open it and compare.</p></div>
 <div class="box note"><p class="lbl">How to answer</p><ol><li><strong>Answer first, in one sentence.</strong> Then the number. Then stop.</li><li><strong>Concede what is true.</strong> "Yes, that is a limitation; here is how often, and why." Judges reward honesty more than spin.</li><li><strong>Never guess.</strong> "I don't have that number here; it is in the flight's log and I can show it" is a good answer.</li><li><strong>Point at slide 19</strong> (left up during Q&amp;A) when a question touches a criterion.</li></ol></div>
+<a class="watch" href="course.html#cards"><b>Practise</b> The 78 flashcards from the original course: question first, tap for the answer (opens the original course).</a>
 <h2 id="fair"><a class="anchor" href="#fair" aria-hidden="true">#</a>Fairness and honesty</h2>
 <details class="qa" id="q-hardcode"><summary>Is any of this hard-coded to the scenario?</summary><div class="ans"><p>No. Every world value (forest size, GCS position, pads, R_COMM, R_SAFE, T_MAX, fleet) is read at run time from the organisers' manifest and <code>params.yaml</code>, and a test fails the build if a world value is typed into the code. The proof is flight (b): we changed the .yaml, ran the same code, and the designer re-sized the line by itself (9 slots at T_MAX 15, 14 at R_COMM 50).</p>
 <p><em>Evidence:</em> the no-hardcoding audit in the test suite; <a href="pitch.html#s21">Backup slide 21</a>.</p></div></details>

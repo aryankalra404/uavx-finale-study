@@ -2,6 +2,10 @@
 
 <p class="lead">What would change, part by part, if C-DAWN flew on real drones, and the order in which it would be tested. <b>The team has flown no hardware.</b> Everything below is a set of options and trade-offs for the judges' question "how would this go to real drones?", not a claim about what was built. Vendor figures are the vendors' own, with the source linked; prices are launch prices and will have moved.</p>
 
+::: note In plain words
+Nothing in C-DAWN depends on the simulator: only the backend that talks to the drones changes. On a real drone the same code would run on a small companion computer (Raspberry Pi 5 or a Jetson) beside a Pixhawk running ArduPilot, with a mesh radio for the relay links and a downward camera on a gimbal. The shared clock needs only GPS time, which the flight controller already has. The first real job is to measure the radio, because the radio range sets the whole line. We have flown no hardware: say so plainly.
+:::
+
 ## What slide 17 says {#slide}
 
 <figure class="slide"><img src="img/slides/s17.jpg" alt="Slide 17: hardware transition" loading="lazy"><figcaption>Slide 17: the same autonomy stack on a new backend.</figcaption></figure>

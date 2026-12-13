@@ -2,6 +2,10 @@
 
 <p class="lead">What a judge may expect you to know about flying drones legally in India, especially beyond visual line of sight (BVLOS). Every rule here is taken from an official source (the Ministry of Civil Aviation, PIB or DGCA's Digital Sky) or, where marked, from a secondary summary of one. Rules change: in the talk, state only what is on this page, and say "we would check the current rules on Digital Sky" for anything else. <b>Do not quote rule numbers from memory.</b></p>
 
+::: note In plain words
+In India, drones are governed by the Drone Rules, 2021, run through the Digital Sky platform. Green zones allow flight up to 400 ft (120 m) without permission; yellow and red zones need permission. BVLOS flight like ours is not routine: it has been allowed through experimental exemptions, and DGCA is preparing a framework. A one-line answer is enough unless a judge presses.
+:::
+
 ::: warn The one sentence for the talk
 "In India, beyond-visual-line-of-sight flight needs specific permission; every step of our test ladder stays within visual line of sight until that is granted."
 :::

@@ -2,6 +2,10 @@
 
 <p class="lead">Every work on slide 4, what it actually does, what C-DAWN takes from it, and how C-DAWN differs; then closely related work a judge may raise. Every reference was checked against the publisher or an indexed record; where a detail could not be confirmed, this page says so. Describe papers only as far as this page does: do not add results from memory.</p>
 
+::: note In plain words
+Every part of C-DAWN has a known ancestor: coverage planning, relay chains, recharging rotations, store-and-forward delivery, collision avoidance. What is new is the integration: one turning line whose drones search and relay at once, rotated for batteries by a clock that needs no message, with separation planned into the formation. Know the ancestors by name and idea, and never claim a single component as new.
+:::
+
 <figure class="slide"><img src="img/slides/s04.jpg" alt="Slide 4: literature review" loading="lazy"><figcaption>Slide 4. Six areas, the closest prior work, and the difference.</figcaption></figure>
 
 ## What is new, in one paragraph {#new}

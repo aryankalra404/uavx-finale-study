@@ -26,6 +26,10 @@
 <p class="part">Start here</p><ul>
 <li><a href="index.html">How to use this book</a>
 </li>
+<li><a href="plan.html">Study plan, 14–17 Dec</a>
+</li>
+<li><a href="basics.html">0. Drones from zero</a>
+</li>
 </ul>
 <p class="part">The talk</p><ul>
 <li><a href="pitch.html">1. The pitch, slide by slide</a>
@@ -64,6 +68,7 @@
 <p class="crumb">Background</p>
 <h1>6. Background a judge assumes</h1>
 <p class="lead">The textbook knowledge behind the talk, at the level a professor in guidance, control or networking expects you to have without looking it up. Each section ends with how C-DAWN uses the idea and a question you might be asked. Where a number is ours, the simulator is named.</p>
+<div class="box note"><p class="lbl">In plain words</p><p>The standard pieces a drone-systems jury takes for granted: how software talks to a drone (MAVLink), the modes a flight controller flies in, how the simulator works (SITL and Gazebo), how markers are found in images (ArUco), and the networking ideas behind the relay (radio range, ETX routing, delay-tolerant delivery). For each, know one or two sentences and how C-DAWN uses it; that is enough.</p></div>
 <h2 id="mavlink"><a class="anchor" href="#mavlink" aria-hidden="true">#</a>MAVLink</h2>
 <p><strong>What it is.</strong> A lightweight binary message protocol between drones, autopilots, companion computers and ground stations. Each message has an id, a source system id and component id, and a fixed set of fields; a checksum protects it. MAVLink 2 adds message signing and extension fields.</p>
 <p><strong>Messages you should know:</strong></p>

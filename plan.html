@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study plan, 14 to 17 December · C-DAWN finale study book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/book.css">
+<script>try{var t=localStorage.getItem('book-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body data-page="plan">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <button class="menu" type="button" aria-controls="side" aria-expanded="false">Contents</button>
+  <a class="brand" href="index.html">C-DAWN · Finale study book</a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the book  ( / )" autocomplete="off" aria-label="Search the book">
+    <div id="results" class="results" hidden></div>
+  </div>
+  <button class="theme" type="button" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="wrap">
+<nav class="side" id="side" aria-label="Book contents">
+<p class="part">Start here</p><ul>
+<li><a href="index.html">How to use this book</a>
+</li>
+<li><a href="plan.html" class="on" aria-current="page">Study plan, 14–17 Dec</a>
+<ul class="sub"><li><a href="#priority">What matters and what does not</a></li><li><a href="#day1">Day 1: Monday 14 December, evening (about 3 hours)</a></li><li><a href="#day2">Day 2: Tuesday 15 December (about 6 hours)</a></li><li><a href="#day3">Day 3: Wednesday 16 December (about 6 hours)</a></li><li><a href="#day4">Thursday 17 December, morning</a></li><li><a href="#answer">How to answer a question</a></li><li><a href="#speak">How to speak</a></li><li><a href="#three">Explain C-DAWN three ways</a></li></ul>
+</li>
+<li><a href="basics.html">0. Drones from zero</a>
+</li>
+</ul>
+<p class="part">The talk</p><ul>
+<li><a href="pitch.html">1. The pitch, slide by slide</a>
+</li>
+<li><a href="numbers.html">2. Every number explained</a>
+</li>
+<li><a href="cheatsheet.html">3. Numbers cheat-sheet</a>
+</li>
+</ul>
+<p class="part">The system</p><ul>
+<li><a href="system.html">4. System deep dive</a>
+</li>
+<li><a href="hardware.html">5. From simulation to hardware</a>
+</li>
+</ul>
+<p class="part">Background</p><ul>
+<li><a href="background.html">6. Background a judge assumes</a>
+</li>
+<li><a href="prior-art.html">7. Literature review in depth</a>
+</li>
+<li><a href="regulation.html">8. Regulation and safety in India</a>
+</li>
+</ul>
+<p class="part">Defending it</p><ul>
+<li><a href="qa.html">9. Professors&#x27; Q&amp;A bank</a>
+</li>
+<li><a href="limits.html">10. Limitations and future work</a>
+</li>
+<li><a href="glossary.html">11. Glossary</a>
+</li>
+</ul>
+<p class="part">Archive</p><ul><li><a href="course.html">Original 7-day course, flashcards, animated diagrams</a></li></ul>
+</nav>
+<main id="main">
+<p class="crumb">Start here</p>
+<h1>Study plan, 14 to 17 December</h1>
+<p class="lead">What to learn, in what order, and what to leave out. Three days are enough if you follow the order: first understand the system, then own the talk, then defend it. Each day ends with a check: if you cannot pass it, repeat that day's core before moving on.</p>
+<h2 id="priority"><a class="anchor" href="#priority" aria-hidden="true">#</a>What matters and what does not</h2>
+<p>The finale is a 20-minute talk and 10 minutes of jury questions. Everything below is weighed by that. <strong>Must</strong> means learn it until you can say it without the page. <strong>Should</strong> means read it once and be able to find it. <strong>Skim</strong> means know it exists and the one or two lines given here.</p>
+<div class="tbl"><table><thead><tr><th>Chapter</th><th>Priority</th><th>Learn</th><th>Leave out</th></tr></thead><tbody><tr><td><a href="basics.html">0. Drones from zero</a></td><td><span class="prio">Must</span></td><td>How it flies; ArduPilot versus our code; GUIDED and RTL</td><td>Part-by-part sim settings</td></tr><tr><td><a href="pitch.html">1. The pitch</a></td><td><span class="prio">Must</span></td><td>The words, the timing, the one point to land on each slide</td><td>Nothing: this is the talk</td></tr><tr><td><a href="cheatsheet.html">3. Numbers cheat-sheet</a></td><td><span class="prio">Must</span></td><td>Every number on it, with its simulator</td><td>Nothing</td></tr><tr><td><a href="qa.html">9. Q&amp;A bank</a></td><td><span class="prio">Must</span></td><td>Every answer, out loud, with the answer closed</td><td>Nothing</td></tr><tr><td><a href="limits.html">10. Limitations</a></td><td><span class="prio">Must</span></td><td>Each weakness and its honest answer</td><td>Nothing</td></tr><tr><td><a href="system.html">4. System deep dive</a></td><td><span class="prio">Must</span> for designer, rotation, period, radio, loss, bridges, safety</td><td>The idea and the mechanism of each</td><td>File paths and line-level detail: know they exist</td></tr><tr><td><a href="numbers.html">2. Every number explained</a></td><td><span class="prio should">Should</span></td><td>How the five key metrics are defined; where the slide 9–16 numbers come from</td><td>Which log line each number is in</td></tr><tr><td><a href="hardware.html">5. Simulation to hardware</a></td><td><span class="prio should">Should</span></td><td>The stack on one drone, Pi or Jetson and why, mesh radio choice, the test ladder</td><td>Exact prices and weights</td></tr><tr><td><a href="background.html">6. Background</a></td><td><span class="prio should">Should</span></td><td>MAVLink, flight modes, SITL, ETX, delay-tolerant networking</td><td>Graph theory and coverage maths beyond one sentence</td></tr><tr><td><a href="prior-art.html">7. Literature review</a></td><td><span class="prio should">Should</span></td><td>What is new in one paragraph; the slide 4 papers by name and idea; "how is this different from X?"</td><td>Volumes, pages and DOIs</td></tr><tr><td><a href="regulation.html">8. Regulation</a></td><td><span class="prio skim">Skim</span></td><td>Drone Rules 2021 and Digital Sky; green zone up to 400 ft (120 m); BVLOS is not routine and needs permission</td><td>Fees, forms, penalties</td></tr><tr><td><a href="glossary.html">11. Glossary</a></td><td><span class="prio skim">Skim</span></td><td>Look up words as you meet them</td><td>Reading it end to end</td></tr></tbody></table></div>
+<p><strong>What you can safely ignore:</strong> deriving the radio formulas (know what they do, not the algebra), citation details, regulation fees and forms, exact hardware prices, and individual log file names. No judge wins or loses a point on them.</p>
+<h2 id="day1"><a class="anchor" href="#day1" aria-hidden="true">#</a>Day 1: Monday 14 December, evening (about 3 hours)</h2>
+<ol><li><a href="basics.html">Drones from zero</a>, 30 min.</li><li>Watch the <a href="course.html#conveyor">conveyor animation</a> for five minutes. This is the whole idea; everything else is detail.</li><li><a href="system.html">System deep dive</a>: architecture, line designer, clock-slot rotation, hand-over period. 1 hour.</li><li><a href="pitch.html">The pitch</a>, read silently with the slides, all 19 main slides. 1 hour.</li><li><a href="cheatsheet.html">Cheat-sheet</a>, first read. 20 min.</li></ol>
+<div class="box take"><p class="lbl">Check before you sleep</p><p>Explain, without notes and in under a minute: why a line, why 0.95 of the radio range apart, how the conveyor keeps the line flying longer than a battery, and what ArduPilot does versus our code.</p></div>
+<h2 id="day2"><a class="anchor" href="#day2" aria-hidden="true">#</a>Day 2: Tuesday 15 December (about 6 hours)</h2>
+<ol><li><a href="system.html">System deep dive</a>: radio model, ETX, store-and-forward, loss detection, bridges, safety filter, layers, geofence, emergencies, live parameter changes. 2 hours. Watch the <a href="course.html#mesh">mesh animation</a> and the <a href="course.html#switch-off">switch-off animation</a> on the way.</li><li><a href="numbers.html">Every number explained</a>: the five metric definitions, then slides 9 to 16. 1 hour.</li><li>The pitch <strong>aloud with a timer</strong>, twice. Note where you run over. 1 hour.</li><li><a href="qa.html">Q&amp;A bank</a>, first pass: read each question, answer aloud, then open the answer. Mark the ones you missed. 2 hours.</li></ol>
+<div class="box take"><p class="lbl">Check</p><p>The full talk lands between 19 and 20 minutes. You can answer, in 30 seconds each: "Is this hardcoded?", "What happens when the GCS link drops?", "How do you detect a lost drone?", "Why only 8 of 10 at R_COMM 50?", "How do the twin and uavsim compare?"</p></div>
+<h2 id="day3"><a class="anchor" href="#day3" aria-hidden="true">#</a>Day 3: Wednesday 16 December (about 6 hours)</h2>
+<ol><li><a href="hardware.html">Hardware</a> and <a href="background.html">Background</a>, the Should parts. 2 hours.</li><li><a href="prior-art.html">Literature review</a>: "What is new", the slide 4 papers, "how is this different from X?". 1 hour.</li><li><a href="regulation.html">Regulation</a>, skim. 20 min.</li><li><a href="limits.html">Limitations</a>, every section. 30 min.</li><li>The <a href="course.html#cards">78 flashcards</a> once through. 1 hour.</li><li>A <strong>full mock</strong>: someone else times the talk and asks ten questions from the Q&amp;A bank in random order. 1 hour.</li></ol>
+<div class="box take"><p class="lbl">Check</p><p>The marked Q&amp;A questions from Day 2 all answered cleanly. The mock talk on time. No answer longer than 40 seconds.</p></div>
+<h2 id="day4"><a class="anchor" href="#day4" aria-hidden="true">#</a>Thursday 17 December, morning</h2>
+<p>No new material. Read the cheat-sheet once, say the pitch aloud once, and read <a href="limits.html">Limitations</a> and the <a href="qa.html#fair">fairness questions</a>. Sleep matters more than one more chapter.</p>
+<h2 id="answer"><a class="anchor" href="#answer" aria-hidden="true">#</a>How to answer a question</h2>
+<ol><li><strong>Answer first</strong>, in one sentence. Yes, no, or the mechanism.</li><li><strong>One piece of evidence</strong>: a number with its simulator ("in uavsim, on the submitted code, …") or the file that does it.</li><li><strong>One limit</strong>, only if it is relevant ("we have not tested that at R_SAFE 15 in uavsim").</li><li><strong>Stop.</strong> 20 to 40 seconds. Let them ask the follow-up; that is where you score.</li></ol>
+<p>If you do not know: say so, say what you did test, and say how you would test the rest. See <a href="qa.html#unknown">If you don't know</a>.</p>
+<h2 id="speak"><a class="anchor" href="#speak" aria-hidden="true">#</a>How to speak</h2>
+<ul><li>Use the plain words of the "Say" boxes in <a href="pitch.html">the pitch</a>, not the technical register of the system chapter. Say the technical term, then what it means: "ETX routing, which means each link is weighed by how many tries a packet needs."</li><li>Always name the simulator beside a number: "in uavsim" or "in our twin". Never "the simulator" alone.</li><li>Never claim more than the evidence shows. An honest limit said first earns more trust than a strong claim the jury can break.</li></ul>
+<h2 id="three"><a class="anchor" href="#three" aria-hidden="true">#</a>Explain C-DAWN three ways</h2>
+<div class="box say"><p class="lbl">In 10 seconds</p><p>A line of drones turns about a relay beside the ground station, like a clock hand: every drone searches and relays at once, and a battery conveyor on a shared GPS clock keeps the line flying for the whole mission.</p></div>
+<p><strong>In 60 seconds:</strong> the version on the <a href="index.html#sixty">start page</a>.</p>
+<p><strong>In 2 minutes:</strong> the 60-second version, then add one of these, chosen by who is asking: for a controls person, the safety filter (6 s look-ahead, separation planned before it is needed); for a networking person, ETX routing and store-and-forward; for a hardware person, the stack on one drone and why the shared clock needs only GPS time.</p>
+<nav class="pn" aria-label="Previous and next chapter"><a class="prev" rel="prev" href="index.html"><span>Previous</span>How to use this book</a><a class="next" rel="next" href="basics.html"><span>Next</span>0. Drones from zero</a></nav>
+<p class="keys">Keys: <kbd>/</kbd> search · <kbd>[</kbd> previous chapter · <kbd>]</kbd> next chapter · <kbd>t</kbd> top</p>
+</main>
+<aside class="toc" aria-label="On this page"><p class="otitle">On this page</p><ul><li class="l2"><a href="#priority">What matters and what does not</a></li><li class="l2"><a href="#day1">Day 1: Monday 14 December, evening (about 3 hours)</a></li><li class="l2"><a href="#day2">Day 2: Tuesday 15 December (about 6 hours)</a></li><li class="l2"><a href="#day3">Day 3: Wednesday 16 December (about 6 hours)</a></li><li class="l2"><a href="#day4">Thursday 17 December, morning</a></li><li class="l2"><a href="#answer">How to answer a question</a></li><li class="l2"><a href="#speak">How to speak</a></li><li class="l2"><a href="#three">Explain C-DAWN three ways</a></li></ul></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/book.js"></script>
+</body>
+</html>

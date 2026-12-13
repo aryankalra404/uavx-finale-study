@@ -12,17 +12,19 @@
 
 | If you have | Read |
 |---|---|
+| Three days (start here) | The [study plan](plan.html): what to learn in what order, what to skip, a check at the end of each day |
 | 10 minutes | [Numbers cheat-sheet](cheatsheet.html), then the "one point to land" box of each slide in [The pitch](pitch.html) |
 | 1 hour | [The pitch, slide by slide](pitch.html) aloud with a timer, then the [Q&A bank](qa.html) with the answers closed |
 | An evening | [System deep dive](system.html), [Hardware](hardware.html) and [Background](background.html), so you can answer the follow-up to any answer |
 | A second evening | [Literature review](prior-art.html) and [Regulation](regulation.html) |
-| The night before | [Q&A bank](qa.html) "hostile questions" section and [Limitations](limits.html) |
+| The night before | [Q&A bank](qa.html#fair) fairness questions and [Limitations](limits.html) |
 
 **Navigation.** The left column lists the chapters and, for the open chapter, its sections. The right column lists the headings of the page you are on and follows your scrolling. Press <kbd>/</kbd> to search the whole book (try `82.2`, `ETX`, `CBBA` or `geofence`), <kbd>[</kbd> and <kbd>]</kbd> for the previous and next chapter, <kbd>t</kbd> for the top of the page. Every heading has a link: hover over it and click the `#`.
 
 ## The chapters {#chapters}
 
 <div class="grid2">
+<div class="card"><h3>Start here</h3><p><a href="plan.html">Study plan, 14–17 Dec</a>: what to learn, in what order, and what to leave out, with a check at the end of each day.</p><p><a href="basics.html">0. Drones from zero</a>: how a quadcopter flies, what ArduPilot does and what our code does, GUIDED mode and why RTL is refused. Thirty minutes, with diagrams.</p></div>
 <div class="card"><h3>The talk</h3><p><a href="pitch.html">1. The pitch, slide by slide</a>: the slide, the words, the timing, the cue, the one point to land and the likely questions, for all 19 main slides and 4 backups.</p><p><a href="numbers.html">2. Every number explained</a>: what each figure means, how it was measured, which flight and file it comes from.</p><p><a href="cheatsheet.html">3. Numbers cheat-sheet</a>: every figure on one printable page.</p></div>
 <div class="card"><h3>The system</h3><p><a href="system.html">4. System deep dive</a>: the line designer, the clock-slot conveyor and its period, the radio model, routing, store-and-forward, loss detection, bridges, the safety filter, the geofence and emergencies. Read from the code.</p><p><a href="hardware.html">5. From simulation to hardware</a>: Pixhawk and ArduPilot, Raspberry Pi against Jetson, cameras and plates, mesh radios, batteries, time sync, and the test ladder.</p></div>
 <div class="card"><h3>Background</h3><p><a href="background.html">6. Background a judge assumes</a>: MAVLink, flight modes, ROS 2, SITL, ArUco, radio basics, ETX, delay-tolerant networking, graphs, coverage and collision avoidance.</p><p><a href="prior-art.html">7. Literature review in depth</a>: every paper on slide 4 and related work, verified, with "how is this different from X?" answers.</p><p><a href="regulation.html">8. Regulation and safety in India</a>: Drone Rules 2021, Digital Sky, the airspace map and BVLOS, from official sources.</p></div>

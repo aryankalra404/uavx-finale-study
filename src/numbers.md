@@ -2,6 +2,10 @@
 
 <p class="lead">Every figure on every slide: what it means, how it was measured, which flight and file it comes from, and which of the organisers' criteria it serves. Unless a line says <b>twin</b>, a number is from <b>uavsim</b> (the organisers' simulator: ArduPilot SITL + Gazebo) running the submitted code <code>c68721a</code>.</p>
 
+::: note In plain words
+Every number on the slides comes from a logged flight. Most are from uavsim, the organisers' simulator, flown on the submitted code; the few from our twin are always marked. This chapter says what each number measures and where it comes from, so that no follow-up about a number can surprise you. Learn the five metric definitions first; they answer half the questions.
+:::
+
 ::: note Where the numbers live
 - **Flight table:** `docs/report/tables/flights.json` in the code repository (rows `finA`, `finA2`, `finCD`, `finCD2`, `finB15`, `finB50`), computed by `docs/report/flight_metrics.py` from each flight's events and the organisers' archive.
 - **Line checks:** the deck's `build/numbers.json` (route of every line drone at every state message, about one a second).

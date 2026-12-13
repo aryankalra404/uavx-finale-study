@@ -2,6 +2,10 @@
 
 <p class="lead">The textbook knowledge behind the talk, at the level a professor in guidance, control or networking expects you to have without looking it up. Each section ends with how C-DAWN uses the idea and a question you might be asked. Where a number is ours, the simulator is named.</p>
 
+::: note In plain words
+The standard pieces a drone-systems jury takes for granted: how software talks to a drone (MAVLink), the modes a flight controller flies in, how the simulator works (SITL and Gazebo), how markers are found in images (ArUco), and the networking ideas behind the relay (radio range, ETX routing, delay-tolerant delivery). For each, know one or two sentences and how C-DAWN uses it; that is enough.
+:::
+
 ## MAVLink {#mavlink}
 
 **What it is.** A lightweight binary message protocol between drones, autopilots, companion computers and ground stations. Each message has an id, a source system id and component id, and a fixed set of fields; a checksum protects it. MAVLink 2 adds message signing and extension fields.

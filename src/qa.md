@@ -2,12 +2,18 @@
 
 <p class="lead">The questions most likely in the 10-minute viva, hostile ones included. Each answer is written to be <b>spoken in 20–40 seconds</b>; the evidence line underneath is what to point at if they push. Click a question to open it (or use "Open all"). Every number names its simulator.</p>
 
+::: note In plain words
+Answer first in one sentence, give one number with its simulator, add a limit only if it matters, and stop. Practise with the answers closed: read the question, say your answer aloud, then open it and compare.
+:::
+
 ::: note How to answer
 1. **Answer first, in one sentence.** Then the number. Then stop.
 2. **Concede what is true.** "Yes, that is a limitation; here is how often, and why." Judges reward honesty more than spin.
 3. **Never guess.** "I don't have that number here; it is in the flight's log and I can show it" is a good answer.
 4. **Point at slide 19** (left up during Q&A) when a question touches a criterion.
 :::
+
+<a class="watch" href="course.html#cards"><b>Practise</b> The 78 flashcards from the original course: question first, tap for the answer (opens the original course).</a>
 
 ## Fairness and honesty {#fair}
 

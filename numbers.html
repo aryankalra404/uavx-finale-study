@@ -26,6 +26,10 @@
 <p class="part">Start here</p><ul>
 <li><a href="index.html">How to use this book</a>
 </li>
+<li><a href="plan.html">Study plan, 14–17 Dec</a>
+</li>
+<li><a href="basics.html">0. Drones from zero</a>
+</li>
 </ul>
 <p class="part">The talk</p><ul>
 <li><a href="pitch.html">1. The pitch, slide by slide</a>
@@ -64,6 +68,7 @@
 <p class="crumb">The talk</p>
 <h1>2. Every number explained</h1>
 <p class="lead">Every figure on every slide: what it means, how it was measured, which flight and file it comes from, and which of the organisers' criteria it serves. Unless a line says <b>twin</b>, a number is from <b>uavsim</b> (the organisers' simulator: ArduPilot SITL + Gazebo) running the submitted code <code>c68721a</code>.</p>
+<div class="box note"><p class="lbl">In plain words</p><p>Every number on the slides comes from a logged flight. Most are from uavsim, the organisers' simulator, flown on the submitted code; the few from our twin are always marked. This chapter says what each number measures and where it comes from, so that no follow-up about a number can surprise you. Learn the five metric definitions first; they answer half the questions.</p></div>
 <div class="box note"><p class="lbl">Where the numbers live</p><ul><li><strong>Flight table:</strong> <code>docs/report/tables/flights.json</code> in the code repository (rows <code>finA</code>, <code>finA2</code>, <code>finCD</code>, <code>finCD2</code>, <code>finB15</code>, <code>finB50</code>), computed by <code>docs/report/flight_metrics.py</code> from each flight's events and the organisers' archive.</li><li><strong>Line checks:</strong> the deck's <code>build/numbers.json</code> (route of every line drone at every state message, about one a second).</li><li><strong>Per-flight write-ups:</strong> <code>eval_results/uavsim_fin_*/README.md</code>, one per flight, with the disturbance times and the reasons for every miss.</li><li><strong>Safety numbers:</strong> <code>tools/uavsim_bag_check.py &lt;archive&gt; --r-safe 20 --t-max-s 1200</code> on the organisers' own 10 Hz pose log, and <code>tools/uavsim_fence_check.py</code> for the geofence.</li></ul></div>
 <h2 id="defs"><a class="anchor" href="#defs" aria-hidden="true">#</a>The five key metrics: definitions</h2>
 <p>The guidelines ask for these five on every result. Say the definition before the number if asked.</p>

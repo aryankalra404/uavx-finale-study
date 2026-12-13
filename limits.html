@@ -26,6 +26,10 @@
 <p class="part">Start here</p><ul>
 <li><a href="index.html">How to use this book</a>
 </li>
+<li><a href="plan.html">Study plan, 14–17 Dec</a>
+</li>
+<li><a href="basics.html">0. Drones from zero</a>
+</li>
 </ul>
 <p class="part">The talk</p><ul>
 <li><a href="pitch.html">1. The pitch, slide by slide</a>
@@ -64,6 +68,7 @@
 <p class="crumb">Defending it</p>
 <h1>10. Limitations and future work</h1>
 <p class="lead">What still goes wrong, how often, why, and what we would do about it. This is slide 18 in full. All counts are across the six <b>uavsim</b> finale flights on the submitted code. The mitigations are proposals: <b>none of them is in the code the judges see</b>.</p>
+<div class="box note"><p class="lbl">In plain words</p><p>Saying our weaknesses first is a strength: the jury trusts the rest more. Know each one, how often it happened, why, and what we would change. Never hide a miss; explain it.</p></div>
 <figure class="slide"><img src="img/slides/s18.jpg" alt="Slide 18: limitations" loading="lazy"><figcaption>Slide 18.</figcaption></figure>
 <p><strong>Top line:</strong> 55 of 60 sites found; 47 of 55 finds at the GCS within 10 s; 0 safety limits crossed.</p>
 <div class="tbl"><table><thead><tr><th>Limitation</th><th>Frequency</th><th>Cause</th><th>Proposed mitigation</th></tr></thead><tbody><tr><td>Site appears just behind the sweep</td><td>2 of 60: the same site, in 2 flights</td><td>appears at 29.5 min in a corner the line has just swept</td><td>spares that also search behind the line</td></tr><tr><td>Reduced coverage at half radio range</td><td>2 of 60, both at R_COMM 50 m</td><td>the shorter line covers half the forest; neither site was ever under a camera</td><td>plan spare paths over what the line cannot reach</td></tr><tr><td>Delayed delivery</td><td>8 of 55 finds, 86–579 s after detection</td><td>found by a spare outside radio range; the image is carried home</td><td>a spare that finds a site heads for the line first</td></tr><tr><td>Isolated false detection</td><td>1 in 6 flights</td><td>a 6-pixel speck read as marker 7; the real marker 7 then dropped as a duplicate</td><td>fix identified; excluded, because all results use the submitted code</td></tr><tr><td>Slow line recovery after a loss</td><td>82.2 s at the gate, 266.6 s mid-line</td><td>spares launch one at a time; the line moves in whole steps</td><td>launch the bridge and the replacement together</td></tr></tbody></table></div>

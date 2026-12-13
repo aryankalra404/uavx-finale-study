@@ -2,6 +2,10 @@
 
 <p class="lead">What still goes wrong, how often, why, and what we would do about it. This is slide 18 in full. All counts are across the six <b>uavsim</b> finale flights on the submitted code. The mitigations are proposals: <b>none of them is in the code the judges see</b>.</p>
 
+::: note In plain words
+Saying our weaknesses first is a strength: the jury trusts the rest more. Know each one, how often it happened, why, and what we would change. Never hide a miss; explain it.
+:::
+
 <figure class="slide"><img src="img/slides/s18.jpg" alt="Slide 18: limitations" loading="lazy"><figcaption>Slide 18.</figcaption></figure>
 
 **Top line:** 55 of 60 sites found; 47 of 55 finds at the GCS within 10 s; 0 safety limits crossed.
