@@ -228,6 +228,9 @@ TEMPLATE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · C-DAWN finale study book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/book.css">
 <script>try{{var t=localStorage.getItem('book-theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 </head>
@@ -284,6 +287,7 @@ def build() -> None:
             pn += f'<a class="next" rel="next" href="{nx[1]}.html"><span>Next</span>{html.escape(nx[2])}</a>'
         out = TEMPLATE.format(title=html.escape(plain(title)), stem=stem, sidebar=sidebar(stem, heads_by_page),
                               part=html.escape(part), body=body, prevnext=pn, onpage=onpage(heads))
+        out = out.replace("C-DAWN finale study book · C-DAWN finale study book", "C-DAWN finale study book")
         (ROOT / f"{stem}.html").write_text(out, encoding="utf-8")
         # search index: one entry per h2 / h3 / question, with the text up to the next heading of any kind
         parts = re.split(r'(?=<h[23] id=")|(?=<details class="qa" id=")', body)
