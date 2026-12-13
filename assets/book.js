@@ -7,21 +7,34 @@
     try { localStorage.setItem('book-theme', t); } catch (e) {}
     themeBtn.textContent = t === 'dark' ? 'Light' : 'Dark';
   }
-  if (!root.dataset.theme) {
-    root.dataset.theme = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  }
+  if (!root.dataset.theme) { root.dataset.theme = 'light'; } // light on a first visit; the reader's choice is remembered
   themeBtn.textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark';
   themeBtn.addEventListener('click', function () { setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'); });
 
   // mobile contents
   var menu = document.querySelector('.menu');
-  menu.addEventListener('click', function () {
-    var open = document.body.classList.toggle('nav-open');
+  var side = document.getElementById('side');
+  var scrim = document.createElement('div');
+  scrim.className = 'scrim';
+  document.body.appendChild(scrim);
+  function setNav(open) {
+    document.body.classList.toggle('nav-open', open);
     menu.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menu.textContent = open ? 'Close' : 'Contents';
+    if (open) {
+      var on = side.querySelector('a.here') || side.querySelector('a.on');
+      if (on) on.scrollIntoView({ block: 'center' });
+    }
+  }
+  menu.addEventListener('click', function () { setNav(!document.body.classList.contains('nav-open')); });
+  scrim.addEventListener('click', function () { setNav(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && document.body.classList.contains('nav-open')) { setNav(false); menu.focus(); }
   });
-  document.querySelectorAll('.side a').forEach(function (a) {
-    a.addEventListener('click', function () { document.body.classList.remove('nav-open'); });
+  side.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { setNav(false); });
   });
+  window.addEventListener('resize', function () { if (innerWidth > 820) setNav(false); });
 
   // open a question when its anchor is the target
   function openTarget() {
