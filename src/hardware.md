@@ -92,6 +92,22 @@ The agent's heaviest job is ArUco detection on camera frames, plus routing and t
 - **Gimbal:** a gimbal keeps the camera pointing down while the drone tilts; without one, the footprint shifts with every manoeuvre.
 - **Geolocation:** our reports place sites to 0.36 m mean error in flight (a) using the drone's pose and the camera model; on hardware GPS error (metres) would dominate.
 
+## Beyond ArUco: detecting real people {#detector}
+
+ArUco plates are the organisers' stand-in for a site. A real search looks for people, and the plates would go. In C-DAWN detection is one step, "camera frame in, detection and position out" (`detect.py`); swapping it changes nothing in the line, the conveyor, the radio or the safety filter.
+
+**How it is done in practice:**
+
+- **A trained detector on board.** A convolutional object detector (YOLO-style is common) runs on the companion computer, which is where a Jetson-class board earns its weight (see [compute](#compute)). It is trained on aerial search-and-rescue imagery such as **HERIDAL**, drone images of people in Mediterranean terrain ([Božić-Štulić, Marušić & Gotovac, IJCV 2019](https://link.springer.com/doi/10.1007/s11263-019-01177-1)), or **WiSARD**, labelled visual and thermal images from drone flights over wilderness in different seasons and light ([Broyles, Hayner & Leung, IROS 2022](https://arxiv.org/abs/2309.04453)).
+- **Thermal beside RGB.** In a forest the canopy hides people from a colour camera; body heat shows through gaps better. The strongest published forest result combines thermal images taken from many positions, so that the trees blur out: classification runs on board, only detections are sent, and the drone found 38 of 42 hidden people in 17 field experiments ([Schedl, Kurmi & Bimber, *Science Robotics* 2021](https://doi.org/10.1126/scirobotics.abg1188)).
+- **A person confirms each alarm.** Detectors raise false alarms: the HERIDAL paper's own method reported an 88.9 % detection rate at 34.8 % precision, so most of its alarms were false. Fielded systems therefore send an image crop and let an operator at the ground station confirm. C-DAWN already sends the image to the GCS within the 10 s rule, so the confirmation step fits without a change.
+
+**What it does to our design.** The uavsim camera gives about 10 pixels per metre at 20 m (see [above](#camera)). A person seen from above is about half a metre across, so roughly 5 pixels: too few for a detector (our arithmetic). A real build needs a higher-resolution camera (a 3840-pixel-wide sensor at the same field of view gives about 60 pixels per metre, a person about 30 pixels), a narrower lens, or a lower search layer. A narrower lens or lower layer shrinks the strip each drone sees, and the line designer plans around that strip, so **the camera choice feeds the line design** the same way the radio range does. Sending crops, not full frames, keeps the radio load low.
+
+::: take
+ArUco is a placeholder for the target, not for the system. Swap the detector, add thermal, keep a person in the loop for confirmation, and re-run the line designer with the real camera's footprint.
+:::
+
 ## Mesh radios {#radio}
 
 Our radio model has a hard edge at R_COMM, BPSK bit errors inside it, 2 Mbit/s, and 4 retries per hop. A real radio replaces it. Three classes:

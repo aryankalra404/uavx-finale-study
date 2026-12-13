@@ -174,7 +174,11 @@ Within visual line of sight, in a green zone, with registered drones and certifi
 :::
 
 ::: qa Raspberry Pi or Jetson? {#q-compute}
-For ArUco detection, a Raspberry Pi 5 class computer: it is classical image processing, and the Pi is lighter and draws less power, which matters because every watt comes out of T_MAX. A Jetson pays off only with a learned detector, which the task doesn't need. The open job is to measure the frame rate on the board.
+For ArUco detection, a Raspberry Pi 5 class computer: it is classical image processing, and the Pi is lighter and draws less power, which matters because every watt comes out of T_MAX. A Jetson pays off only with a learned detector, which the competition's ArUco task doesn't need; for real people it would ([detecting people](hardware.html#detector)). The open job is to measure the frame rate on the board.
+:::
+
+::: qa Real sites are not ArUco plates. How would you detect people? {#q-detector}
+With a trained detector, RGB plus thermal, on a Jetson-class computer, trained on aerial search-and-rescue data such as HERIDAL or WiSARD. Detectors give false alarms, so each find goes to the GCS as an image crop for an operator to confirm, which our pipeline already does within 10 s. Detection is one module; nothing else changes. One real consequence: our uavsim camera gives about 10 px per metre at 20 m, too coarse for a person, so the real camera's resolution and footprint would go back into the line designer. Details: [Hardware](hardware.html#detector).
 :::
 
 ## If you don't know {#unknown}
